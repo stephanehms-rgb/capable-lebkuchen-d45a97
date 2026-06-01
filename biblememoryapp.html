@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#0a0f1e"/>
+  <title>Bible Memory Helper ✝️</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;background:#0a0f1e}
+    body{font-family:'Georgia','Times New Roman',serif;color:#f1f5f9;-webkit-tap-highlight-color:transparent}
+    #root{min-height:100vh}
+    @keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.8}}
+    @keyframes pop{0%{transform:scale(0);opacity:1}60%{transform:scale(1.5);opacity:1}100%{transform:scale(2.5);opacity:0}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.4)}50%{box-shadow:0 0 0 10px rgba(251,191,36,0)}}
+    .btn{cursor:pointer;border:none;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+    .btn:hover{transform:scale(1.03)}
+    .btn:active{transform:scale(.96)}
+    input,select,textarea{outline:none;font-family:Georgia,serif;-webkit-appearance:none;appearance:none}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
+  </style>
+</head>
+<body>
+<div id="root"><div style="display:flex;align-items:center;justify-content:center;min-height:100vh;color:#fbbf24;font-size:22px;font-family:Georgia,serif">✝️ Loading Bible Memory Helper…</div></div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PLAIN JS — Bible data (no JSX, compiles instantly)
+══════════════════════════════════════════════════════════════ -->
+<script>
+window.ALL_VERSES = {
+  "Genesis":[
+    {ref:"Genesis 1:1",text:"In the beginning God created the heavens and the earth."},
+    {ref:"Genesis 1:27",text:"So God created mankind in his own image, in the image of God he created them; male and female he created them."},
+    {ref:"Genesis 1:31",text:"God saw all that he had made, and it was very good."},
+    {ref:"Genesis 2:7",text:"Then the Lord God formed a man from the dust of the ground and breathed into his nostrils the breath of life, and the man became a living being."},
+    {ref:"Genesis 15:1",text:"Do not be afraid, Abram. I am your shield, your very great reward."},
+    {ref:"Genesis 28:15",text:"I am with you and will watch over you wherever you go, and I will bring you back to this land. I will not leave you until I have done what I have promised you."},
+    {ref:"Genesis 50:20",text:"You intended to harm me, but God intended it for good to accomplish what is now being done, the saving of many lives."},
+  ],
+  "Exodus":[
+    {ref:"Exodus 3:14",text:"God said to Moses, 'I AM WHO I AM. This is what you are to say to the Israelites: I AM has sent me to you.'"},
+    {ref:"Exodus 14:14",text:"The Lord will fight for you; you need only to be still."},
+    {ref:"Exodus 15:2",text:"The Lord is my strength and my defense; he has become my salvation."},
+    {ref:"Exodus 20:3",text:"You shall have no other gods before me."},
+    {ref:"Exodus 20:12",text:"Honor your father and your mother, so that you may live long in the land the Lord your God is giving you."},
+    {ref:"Exodus 33:14",text:"The Lord replied, 'My Presence will go with you, and I will give you rest.'"},
+  ],
+  "Leviticus":[
+    {ref:"Leviticus 19:18",text:"Do not seek revenge or bear a grudge against anyone among your people, but love your neighbor as yourself. I am the Lord."},
+    {ref:"Leviticus 20:7",text:"Consecrate yourselves and be holy, because I am the Lord your God."},
+    {ref:"Leviticus 26:12",text:"I will walk among you and be your God, and you will be my people."},
+  ],
+  "Numbers":[
+    {ref:"Numbers 6:24-26",text:"The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you; the Lord turn his face toward you and give you peace."},
+    {ref:"Numbers 14:9",text:"Do not rebel against the Lord. And do not be afraid of the people of the land, because we will devour them. Their protection is gone, but the Lord is with us. Do not be afraid of them."},
+    {ref:"Numbers 23:19",text:"God is not human, that he should lie, not a human being, that he should change his mind. Does he speak and then not act? Does he promise and not fulfill?"},
+  ],
+  "Deuteronomy":[
+    {ref:"Deuteronomy 4:29",text:"But if from there you seek the Lord your God, you will find him if you seek him with all your heart and with all your soul."},
+    {ref:"Deuteronomy 6:5",text:"Love the Lord your God with all your heart and with all your soul and with all your strength."},
+    {ref:"Deuteronomy 8:3",text:"Man does not live on bread alone but on every word that comes from the mouth of the Lord."},
+    {ref:"Deuteronomy 31:6",text:"Be strong and courageous. Do not be afraid or terrified because of them, for the Lord your God goes with you; he will never leave you nor forsake you."},
+    {ref:"Deuteronomy 31:8",text:"The Lord himself goes before you and will be with you; he will never leave you nor forsake you. Do not be afraid; do not be discouraged."},
+  ],
+  "Joshua":[
+    {ref:"Joshua 1:8",text:"Keep this Book of the Law always on your lips; meditate on it day and night, so that you may be careful to do everything written in it. Then you will be prosperous and successful."},
+    {ref:"Joshua 1:9",text:"Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go."},
+    {ref:"Joshua 24:15",text:"But as for me and my household, we will serve the Lord."},
+  ],
+  "Judges":[
+    {ref:"Judges 6:12",text:"The angel of the Lord appeared to Gideon and said, 'The Lord is with you, mighty warrior.'"},
+    {ref:"Judges 6:14",text:"The Lord turned to him and said, 'Go in the strength you have and save Israel out of Midian's hand. Am I not sending you?'"},
+  ],
+  "Ruth":[
+    {ref:"Ruth 1:16",text:"But Ruth replied, 'Don't urge me to leave you or to turn back from you. Where you go I will go, and where you stay I will stay. Your people will be my people and your God my God.'"},
+    {ref:"Ruth 2:12",text:"May the Lord repay you for what you have done. May you be richly rewarded by the Lord, the God of Israel, under whose wings you have come to take refuge."},
+  ],
+  "1 Samuel":[
+    {ref:"1 Samuel 3:10",text:"The Lord came and stood there, calling as at the other times, 'Samuel! Samuel!' Then Samuel said, 'Speak, for your servant is listening.'"},
+    {ref:"1 Samuel 16:7",text:"The Lord does not look at the things people look at. People look at the outward appearance, but the Lord looks at the heart."},
+    {ref:"1 Samuel 17:47",text:"All those gathered here will know that it is not by sword or spear that the Lord saves; for the battle is the Lord's."},
+  ],
+  "2 Samuel":[
+    {ref:"2 Samuel 7:22",text:"How great you are, Sovereign Lord! There is no one like you, and there is no God but you, as we have heard with our own ears."},
+    {ref:"2 Samuel 22:2-3",text:"The Lord is my rock, my fortress and my deliverer; my God is my rock, in whom I take refuge, my shield and the horn of my salvation. He is my stronghold, my refuge and my savior."},
+    {ref:"2 Samuel 22:33",text:"It is God who arms me with strength and keeps my way secure."},
+  ],
+  "1 Kings":[
+    {ref:"1 Kings 8:23",text:"Lord, the God of Israel, there is no God like you in heaven above or on earth below — you who keep your covenant of love with your servants who continue wholeheartedly in your way."},
+    {ref:"1 Kings 18:21",text:"Elijah went before the people and said, 'How long will you waver between two opinions? If the Lord is God, follow him; but if Baal is God, follow him.'"},
+    {ref:"1 Kings 19:12",text:"After the earthquake came a fire, but the Lord was not in the fire. And after the fire came a gentle whisper."},
+  ],
+  "2 Kings":[
+    {ref:"2 Kings 6:16",text:"'Don't be afraid,' the prophet answered. 'Those who are with us are more than those who are with them.'"},
+    {ref:"2 Kings 17:39",text:"Rather, worship the Lord your God; it is he who will deliver you from the hand of all your enemies."},
+  ],
+  "1 Chronicles":[
+    {ref:"1 Chronicles 16:11",text:"Look to the Lord and his strength; seek his face always."},
+    {ref:"1 Chronicles 16:34",text:"Give thanks to the Lord, for he is good; his love endures forever."},
+    {ref:"1 Chronicles 29:11",text:"Yours, Lord, is the greatness and the power and the glory and the majesty and the splendor, for everything in heaven and earth is yours."},
+  ],
+  "2 Chronicles":[
+    {ref:"2 Chronicles 7:14",text:"If my people, who are called by my name, will humble themselves and pray and seek my face and turn from their wicked ways, then I will hear from heaven, and I will forgive their sin and will heal their land."},
+    {ref:"2 Chronicles 15:7",text:"But as for you, be strong and do not give up, for your work will be rewarded."},
+    {ref:"2 Chronicles 20:15",text:"Do not be afraid or discouraged because of this vast army. For the battle is not yours, but God's."},
+  ],
+  "Ezra":[
+    {ref:"Ezra 7:10",text:"For Ezra had devoted himself to the study and observance of the Law of the Lord, and to teaching its decrees and laws in Israel."},
+    {ref:"Ezra 8:22",text:"The gracious hand of our God is on everyone who looks to him, but his great anger is against all who forsake him."},
+  ],
+  "Nehemiah":[
+    {ref:"Nehemiah 8:10",text:"Do not grieve, for the joy of the Lord is your strength."},
+    {ref:"Nehemiah 9:6",text:"You alone are the Lord. You made the heavens, even the highest heavens, and all their starry host, the earth and all that is on it, the seas and all that is in them. You give life to everything, and the multitudes of heaven worship you."},
+  ],
+  "Esther":[
+    {ref:"Esther 4:14",text:"And who knows but that you have come to your royal position for such a time as this?"},
+    {ref:"Esther 4:16",text:"I will go to the king, even though it is against the law. And if I perish, I perish."},
+  ],
+  "Job":[
+    {ref:"Job 1:21",text:"The Lord gave and the Lord has taken away; may the name of the Lord be praised."},
+    {ref:"Job 19:25",text:"I know that my redeemer lives, and that in the end he will stand on the earth."},
+    {ref:"Job 38:4",text:"Where were you when I laid the earth's foundation? Tell me, if you understand."},
+    {ref:"Job 42:2",text:"I know that you can do all things; no purpose of yours can be thwarted."},
+  ],
+  "Psalms":[
+    {ref:"Psalm 1:1-2",text:"Blessed is the one who does not walk in step with the wicked or stand in the way that sinners take, but whose delight is in the law of the Lord, and who meditates on his law day and night."},
+    {ref:"Psalm 16:8",text:"I keep my eyes always on the Lord. With him at my right hand, I will not be shaken."},
+    {ref:"Psalm 19:14",text:"May these words of my mouth and this meditation of my heart be pleasing in your sight, Lord, my Rock and my Redeemer."},
+    {ref:"Psalm 23:1",text:"The Lord is my shepherd, I lack nothing."},
+    {ref:"Psalm 23:4",text:"Even though I walk through the darkest valley, I will fear no evil, for you are with me; your rod and your staff, they comfort me."},
+    {ref:"Psalm 27:1",text:"The Lord is my light and my salvation — whom shall I fear? The Lord is the stronghold of my life — of whom shall I be afraid?"},
+    {ref:"Psalm 28:7",text:"The Lord is my strength and my shield; my heart trusts in him, and he helps me."},
+    {ref:"Psalm 31:24",text:"Be strong and take heart, all you who hope in the Lord."},
+    {ref:"Psalm 34:8",text:"Taste and see that the Lord is good; blessed is the one who takes refuge in him."},
+    {ref:"Psalm 37:4",text:"Take delight in the Lord, and he will give you the desires of your heart."},
+    {ref:"Psalm 46:1",text:"God is our refuge and strength, an ever-present help in trouble."},
+    {ref:"Psalm 46:10",text:"He says, 'Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.'"},
+    {ref:"Psalm 51:10",text:"Create in me a pure heart, O God, and renew a steadfast spirit within me."},
+    {ref:"Psalm 56:3",text:"When I am afraid, I put my trust in you."},
+    {ref:"Psalm 91:1",text:"Whoever dwells in the shelter of the Most High will rest in the shadow of the Almighty."},
+    {ref:"Psalm 91:11",text:"For he will command his angels concerning you to guard you in all your ways."},
+    {ref:"Psalm 100:4",text:"Enter his gates with thanksgiving and his courts with praise; give thanks to him and praise his name."},
+    {ref:"Psalm 103:12",text:"As far as the east is from the west, so far has he removed our transgressions from us."},
+    {ref:"Psalm 107:1",text:"Give thanks to the Lord, for he is good; his love endures forever."},
+    {ref:"Psalm 118:24",text:"The Lord has done it this very day; let us rejoice today and be glad."},
+    {ref:"Psalm 119:11",text:"I have hidden your word in my heart that I might not sin against you."},
+    {ref:"Psalm 119:105",text:"Your word is a lamp for my feet, a light on my path."},
+    {ref:"Psalm 121:1-2",text:"I lift up my eyes to the mountains — where does my help come from? My help comes from the Lord, the Maker of heaven and earth."},
+    {ref:"Psalm 139:14",text:"I praise you because I am fearfully and wonderfully made; your works are wonderful, I know that full well."},
+    {ref:"Psalm 145:9",text:"The Lord is good to all; he has compassion on all he has made."},
+    {ref:"Psalm 150:6",text:"Let everything that has breath praise the Lord. Praise the Lord."},
+  ],
+  "Proverbs":[
+    {ref:"Proverbs 3:5",text:"Trust in the Lord with all your heart and lean not on your own understanding."},
+    {ref:"Proverbs 3:6",text:"In all your ways submit to him, and he will make your paths straight."},
+    {ref:"Proverbs 4:23",text:"Above all else, guard your heart, for everything you do flows from it."},
+    {ref:"Proverbs 11:2",text:"When pride comes, then comes disgrace, but with humility comes wisdom."},
+    {ref:"Proverbs 16:3",text:"Commit to the Lord whatever you do, and he will establish your plans."},
+    {ref:"Proverbs 17:17",text:"A friend loves at all times, and a brother is born for a time of adversity."},
+    {ref:"Proverbs 18:10",text:"The name of the Lord is a fortified tower; the righteous run to it and are safe."},
+    {ref:"Proverbs 22:6",text:"Start children off on the way they should go, and even when they are old they will not turn from it."},
+    {ref:"Proverbs 27:17",text:"As iron sharpens iron, so one person sharpens another."},
+    {ref:"Proverbs 31:25",text:"She is clothed with strength and dignity; she can laugh at the days to come."},
+  ],
+  "Ecclesiastes":[
+    {ref:"Ecclesiastes 3:1",text:"There is a time for everything, and a season for every activity under the heavens."},
+    {ref:"Ecclesiastes 4:9",text:"Two are better than one, because they have a good return for their labor."},
+    {ref:"Ecclesiastes 12:13",text:"Fear God and keep his commandments, for this is the duty of all mankind."},
+  ],
+  "Song of Solomon":[
+    {ref:"Song of Solomon 2:4",text:"Let him lead me to the banquet hall, and let his banner over me be love."},
+    {ref:"Song of Solomon 8:7",text:"Many waters cannot quench love; rivers cannot sweep it away."},
+  ],
+  "Isaiah":[
+    {ref:"Isaiah 9:6",text:"For to us a child is born, to us a son is given, and the government will be on his shoulders. And he will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace."},
+    {ref:"Isaiah 26:3",text:"You will keep in perfect peace those whose minds are steadfast, because they trust in you."},
+    {ref:"Isaiah 40:28",text:"The Lord is the everlasting God, the Creator of the ends of the earth. He will not grow tired or weary, and his understanding no one can fathom."},
+    {ref:"Isaiah 40:29",text:"He gives strength to the weary and increases the power of the weak."},
+    {ref:"Isaiah 40:31",text:"But those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint."},
+    {ref:"Isaiah 41:10",text:"So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand."},
+    {ref:"Isaiah 43:2",text:"When you pass through the waters, I will be with you; and when you pass through the rivers, they will not sweep over you."},
+    {ref:"Isaiah 43:18-19",text:"Forget the former things; do not dwell on the past. See, I am doing a new thing! Now it springs up; do you not perceive it?"},
+    {ref:"Isaiah 53:5",text:"But he was pierced for our transgressions, he was crushed for our iniquities; the punishment that brought us peace was on him, and by his wounds we are healed."},
+    {ref:"Isaiah 55:8",text:"For my thoughts are not your thoughts, neither are your ways my ways, declares the Lord."},
+    {ref:"Isaiah 55:11",text:"So is my word that goes out from my mouth: It will not return to me empty, but will accomplish what I desire and achieve the purpose for which I sent it."},
+    {ref:"Isaiah 64:8",text:"Yet you, Lord, are our Father. We are the clay, you are the potter; we are all the work of your hand."},
+  ],
+  "Jeremiah":[
+    {ref:"Jeremiah 17:7",text:"But blessed is the one who trusts in the Lord, whose confidence is in him."},
+    {ref:"Jeremiah 29:11",text:"For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future."},
+    {ref:"Jeremiah 29:13",text:"You will seek me and find me when you seek me with all your heart."},
+    {ref:"Jeremiah 33:3",text:"Call to me and I will answer you and tell you great and unsearchable things you do not know."},
+  ],
+  "Lamentations":[
+    {ref:"Lamentations 3:22-23",text:"Because of the Lord's great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness."},
+    {ref:"Lamentations 3:25",text:"The Lord is good to those whose hope is in him, to the one who seeks him."},
+  ],
+  "Ezekiel":[
+    {ref:"Ezekiel 11:19",text:"I will give them an undivided heart and put a new spirit in them; I will remove from them their heart of stone and give them a heart of flesh."},
+    {ref:"Ezekiel 36:26",text:"I will give you a new heart and put a new spirit in you; I will remove from you your heart of stone and give you a heart of flesh."},
+    {ref:"Ezekiel 37:14",text:"I will put my Spirit in you and you will live, and I will settle you in your own land. Then you will know that I the Lord have spoken, and I have done it, declares the Lord."},
+  ],
+  "Daniel":[
+    {ref:"Daniel 3:17",text:"If we are thrown into the blazing furnace, the God we serve is able to deliver us from it, and he will deliver us from Your Majesty's hand."},
+    {ref:"Daniel 6:22",text:"My God sent his angel, and he shut the mouths of the lions. They have not hurt me, because I was found innocent in his sight."},
+    {ref:"Daniel 12:3",text:"Those who are wise will shine like the brightness of the heavens, and those who lead many to righteousness, like the stars for ever and ever."},
+  ],
+  "Hosea":[
+    {ref:"Hosea 6:3",text:"Let us acknowledge the Lord; let us press on to acknowledge him. As surely as the sun rises, he will appear; he will come to us like the winter rains, like the spring rains that water the earth."},
+    {ref:"Hosea 14:9",text:"Who is wise? Let them realize these things. Who is discerning? Let them understand. The ways of the Lord are right; the righteous walk in them."},
+  ],
+  "Joel":[
+    {ref:"Joel 2:13",text:"Return to the Lord your God, for he is gracious and compassionate, slow to anger and abounding in love, and he relents from sending calamity."},
+    {ref:"Joel 2:28",text:"And afterward, I will pour out my Spirit on all people. Your sons and daughters will prophesy, your old men will dream dreams, your young men will see visions."},
+    {ref:"Joel 2:32",text:"And everyone who calls on the name of the Lord will be saved."},
+  ],
+  "Amos":[
+    {ref:"Amos 4:13",text:"He who forms the mountains, who creates the wind, and who reveals his thoughts to mankind, who turns dawn to darkness, and treads on the heights of the earth — the Lord God Almighty is his name."},
+    {ref:"Amos 5:24",text:"But let justice roll on like a river, righteousness like a never-failing stream!"},
+  ],
+  "Obadiah":[
+    {ref:"Obadiah 1:3",text:"The pride of your heart has deceived you."},
+    {ref:"Obadiah 1:15",text:"The day of the Lord is near for all nations. As you have done, it will be done to you; your deeds will return upon your own head."},
+  ],
+  "Jonah":[
+    {ref:"Jonah 2:9",text:"But I, with shouts of grateful praise, will sacrifice to you. What I have vowed I will make good. I will say, 'Salvation comes from the Lord.'"},
+    {ref:"Jonah 4:2",text:"I knew that you are a gracious and compassionate God, slow to anger and abounding in love, a God who relents from sending calamity."},
+  ],
+  "Micah":[
+    {ref:"Micah 6:8",text:"He has shown you, O mortal, what is good. And what does the Lord require of you? To act justly and to love mercy and to walk humbly with your God."},
+    {ref:"Micah 7:7",text:"But as for me, I watch in hope for the Lord, I wait for God my Savior; my God will hear me."},
+  ],
+  "Nahum":[
+    {ref:"Nahum 1:7",text:"The Lord is good, a refuge in times of trouble. He cares for those who trust in him."},
+  ],
+  "Habakkuk":[
+    {ref:"Habakkuk 2:4",text:"The righteous person will live by his faithfulness."},
+    {ref:"Habakkuk 3:17-18",text:"Though the fig tree does not bud and there are no grapes on the vines, yet I will rejoice in the Lord, I will be joyful in God my Savior."},
+  ],
+  "Zephaniah":[
+    {ref:"Zephaniah 3:17",text:"The Lord your God is with you, the Mighty Warrior who saves. He will take great delight in you; in his love he will no longer rebuke you, but will rejoice over you with singing."},
+  ],
+  "Haggai":[
+    {ref:"Haggai 2:4",text:"But now be strong, Zerubbabel, declares the Lord. Be strong, Joshua son of Jozadak, the high priest. Be strong, all you people of the land, declares the Lord, and work. For I am with you, declares the Lord Almighty."},
+  ],
+  "Zechariah":[
+    {ref:"Zechariah 4:6",text:"'Not by might nor by power, but by my Spirit,' says the Lord Almighty."},
+    {ref:"Zechariah 8:16",text:"These are the things you are to do: Speak the truth to each other, and render true and sound judgment in your courts."},
+  ],
+  "Malachi":[
+    {ref:"Malachi 3:6",text:"I the Lord do not change."},
+    {ref:"Malachi 3:10",text:"Bring the whole tithe into the storehouse, that there may be food in my house. Test me in this, says the Lord Almighty, and see if I will not throw open the floodgates of heaven and pour out so much blessing that there will not be room enough to store it."},
+  ],
+  "Matthew":[
+    {ref:"Matthew 4:4",text:"Jesus answered, 'It is written: Man shall not live on bread alone, but on every word that comes from the mouth of God.'"},
+    {ref:"Matthew 5:5",text:"Blessed are the meek, for they will inherit the earth."},
+    {ref:"Matthew 5:7",text:"Blessed are the merciful, for they will be shown mercy."},
+    {ref:"Matthew 5:8",text:"Blessed are the pure in heart, for they will see God."},
+    {ref:"Matthew 5:9",text:"Blessed are the peacemakers, for they will be called children of God."},
+    {ref:"Matthew 5:16",text:"In the same way, let your light shine before others, that they may see your good deeds and glorify your Father in heaven."},
+    {ref:"Matthew 6:9-10",text:"Our Father in heaven, hallowed be your name, your kingdom come, your will be done, on earth as it is in heaven."},
+    {ref:"Matthew 6:33",text:"But seek first his kingdom and his righteousness, and all these things will be given to you as well."},
+    {ref:"Matthew 7:7",text:"Ask and it will be given to you; seek and you will find; knock and the door will be opened to you."},
+    {ref:"Matthew 11:28",text:"Come to me, all you who are weary and burdened, and I will give you rest."},
+    {ref:"Matthew 19:26",text:"Jesus looked at them and said, 'With man this is impossible, but with God all things are possible.'"},
+    {ref:"Matthew 22:37",text:"Jesus replied: 'Love the Lord your God with all your heart and with all your soul and with all your mind.'"},
+    {ref:"Matthew 28:19-20",text:"Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, and teaching them to obey everything I have commanded you."},
+  ],
+  "Mark":[
+    {ref:"Mark 9:23",text:"'If you can?' said Jesus. 'Everything is possible for one who believes.'"},
+    {ref:"Mark 10:27",text:"Jesus looked at them and said, 'With man this is impossible, but not with God; all things are possible with God.'"},
+    {ref:"Mark 11:24",text:"Therefore I tell you, whatever you ask for in prayer, believe that you have received it, and it will be yours."},
+    {ref:"Mark 12:30",text:"Love the Lord your God with all your heart and with all your soul and with all your mind and with all your strength."},
+    {ref:"Mark 16:15",text:"He said to them, 'Go into all the world and preach the gospel to all creation.'"},
+  ],
+  "Luke":[
+    {ref:"Luke 1:37",text:"For no word from God will ever fail."},
+    {ref:"Luke 1:45",text:"Blessed is she who has believed that the Lord would fulfill his promises to her!"},
+    {ref:"Luke 6:31",text:"Do to others as you would have them do to you."},
+    {ref:"Luke 6:38",text:"Give, and it will be given to you. A good measure, pressed down, shaken together and running over, will be poured into your lap."},
+    {ref:"Luke 10:27",text:"Love the Lord your God with all your heart and with all your soul and with all your strength and with all your mind; and love your neighbor as yourself."},
+    {ref:"Luke 11:9",text:"So I say to you: Ask and it will be given to you; seek and you will find; knock and the door will be opened to you."},
+    {ref:"Luke 18:27",text:"Jesus replied, 'What is impossible with man is possible with God.'"},
+  ],
+  "John":[
+    {ref:"John 1:1",text:"In the beginning was the Word, and the Word was with God, and the Word was God."},
+    {ref:"John 1:14",text:"The Word became flesh and made his dwelling among us. We have seen his glory, the glory of the one and only Son, who came from the Father, full of grace and truth."},
+    {ref:"John 3:16",text:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."},
+    {ref:"John 3:17",text:"For God did not send his Son into the world to condemn the world, but to save the world through him."},
+    {ref:"John 8:12",text:"I am the light of the world. Whoever follows me will never walk in darkness, but will have the light of life."},
+    {ref:"John 8:32",text:"Then you will know the truth, and the truth will set you free."},
+    {ref:"John 10:10",text:"I have come that they may have life, and have it to the full."},
+    {ref:"John 11:25",text:"Jesus said to her, 'I am the resurrection and the life. The one who believes in me will live, even though they die.'"},
+    {ref:"John 13:34",text:"A new command I give you: Love one another. As I have loved you, so you must love one another."},
+    {ref:"John 14:1",text:"Do not let your hearts be troubled. You believe in God; believe also in me."},
+    {ref:"John 14:6",text:"Jesus answered, 'I am the way and the truth and the life. No one comes to the Father except through me.'"},
+    {ref:"John 14:27",text:"Peace I leave with you; my peace I give you. I do not give to you as the world gives. Do not let your hearts be troubled and do not be afraid."},
+    {ref:"John 15:5",text:"I am the vine; you are the branches. If you remain in me and I in you, you will bear much fruit; apart from me you can do nothing."},
+    {ref:"John 15:13",text:"Greater love has no one than this: to lay down one's life for one's friends."},
+    {ref:"John 16:33",text:"I have told you these things, so that in me you may have peace. In this world you will have trouble. But take heart! I have overcome the world."},
+  ],
+  "Acts":[
+    {ref:"Acts 1:8",text:"But you will receive power when the Holy Spirit comes on you; and you will be my witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth."},
+    {ref:"Acts 2:38",text:"Repent and be baptized, every one of you, in the name of Jesus Christ for the forgiveness of your sins. And you will receive the gift of the Holy Spirit."},
+    {ref:"Acts 4:12",text:"Salvation is found in no one else, for there is no other name under heaven given to mankind by which we must be saved."},
+    {ref:"Acts 16:31",text:"They replied, 'Believe in the Lord Jesus, and you will be saved — you and your household.'"},
+  ],
+  "Romans":[
+    {ref:"Romans 1:16",text:"For I am not ashamed of the gospel, because it is the power of God that brings salvation to everyone who believes."},
+    {ref:"Romans 3:23",text:"For all have sinned and fall short of the glory of God."},
+    {ref:"Romans 5:8",text:"But God demonstrates his own love for us in this: While we were still sinners, Christ died for us."},
+    {ref:"Romans 6:23",text:"For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord."},
+    {ref:"Romans 8:1",text:"Therefore, there is now no condemnation for those who are in Christ Jesus."},
+    {ref:"Romans 8:28",text:"And we know that in all things God works for the good of those who love him, who have been called according to his purpose."},
+    {ref:"Romans 8:38-39",text:"For I am convinced that neither death nor life, neither angels nor demons, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord."},
+    {ref:"Romans 10:9",text:"If you declare with your mouth, 'Jesus is Lord,' and believe in your heart that God raised him from the dead, you will be saved."},
+    {ref:"Romans 12:2",text:"Do not conform to the pattern of this world, but be transformed by the renewing of your mind."},
+    {ref:"Romans 12:12",text:"Be joyful in hope, patient in affliction, faithful in prayer."},
+    {ref:"Romans 15:13",text:"May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit."},
+  ],
+  "1 Corinthians":[
+    {ref:"1 Corinthians 10:13",text:"No temptation has overtaken you except what is common to mankind. And God is faithful; he will not let you be tempted beyond what you can bear."},
+    {ref:"1 Corinthians 13:4-5",text:"Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs."},
+    {ref:"1 Corinthians 13:13",text:"And now these three remain: faith, hope and love. But the greatest of these is love."},
+    {ref:"1 Corinthians 15:10",text:"But by the grace of God I am what I am, and his grace to me was not without effect."},
+    {ref:"1 Corinthians 15:57",text:"But thanks be to God! He gives us the victory through our Lord Jesus Christ."},
+  ],
+  "2 Corinthians":[
+    {ref:"2 Corinthians 4:17",text:"For our light and momentary troubles are achieving for us an eternal glory that far outweighs them all."},
+    {ref:"2 Corinthians 5:7",text:"For we live by faith, not by sight."},
+    {ref:"2 Corinthians 5:17",text:"Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!"},
+    {ref:"2 Corinthians 9:7",text:"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver."},
+    {ref:"2 Corinthians 12:9",text:"But he said to me, 'My grace is sufficient for you, for my power is made perfect in weakness.'"},
+  ],
+  "Galatians":[
+    {ref:"Galatians 2:20",text:"I have been crucified with Christ and I no longer live, but Christ lives in me."},
+    {ref:"Galatians 5:22-23",text:"But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control."},
+    {ref:"Galatians 6:9",text:"Let us not become weary in doing good, for at the proper time we will reap a harvest if we do not give up."},
+  ],
+  "Ephesians":[
+    {ref:"Ephesians 2:8",text:"For it is by grace you have been saved, through faith — and this is not from yourselves, it is the gift of God."},
+    {ref:"Ephesians 2:10",text:"For we are God's handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do."},
+    {ref:"Ephesians 3:20",text:"Now to him who is able to do immeasurably more than all we ask or imagine, according to his power that is at work within us."},
+    {ref:"Ephesians 4:32",text:"Be kind and compassionate to one another, forgiving each other, just as in Christ God forgave you."},
+    {ref:"Ephesians 6:10",text:"Finally, be strong in the Lord and in his mighty power."},
+    {ref:"Ephesians 6:11",text:"Put on the full armor of God, so that you can take your stand against the devil's schemes."},
+  ],
+  "Philippians":[
+    {ref:"Philippians 1:6",text:"Being confident of this, that he who began a good work in you will carry it on to completion until the day of Christ Jesus."},
+    {ref:"Philippians 4:4",text:"Rejoice in the Lord always. I will say it again: Rejoice!"},
+    {ref:"Philippians 4:6",text:"Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God."},
+    {ref:"Philippians 4:7",text:"And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus."},
+    {ref:"Philippians 4:8",text:"Finally, brothers and sisters, whatever is true, whatever is noble, whatever is right, whatever is pure, whatever is lovely, whatever is admirable — think about such things."},
+    {ref:"Philippians 4:13",text:"I can do all this through him who gives me strength."},
+    {ref:"Philippians 4:19",text:"And my God will meet all your needs according to the riches of his glory in Christ Jesus."},
+  ],
+  "Colossians":[
+    {ref:"Colossians 3:2",text:"Set your minds on things above, not on earthly things."},
+    {ref:"Colossians 3:15",text:"Let the peace of Christ rule in your hearts, since as members of one body you were called to peace. And be thankful."},
+    {ref:"Colossians 3:17",text:"And whatever you do, whether in word or deed, do it all in the name of the Lord Jesus, giving thanks to God the Father through him."},
+    {ref:"Colossians 3:23",text:"Whatever you do, work at it with all your heart, as working for the Lord, not for human masters."},
+  ],
+  "1 Thessalonians":[
+    {ref:"1 Thessalonians 4:16-17",text:"For the Lord himself will come down from heaven, with a loud command, with the voice of the archangel and with the trumpet call of God, and the dead in Christ will rise first."},
+    {ref:"1 Thessalonians 5:16-18",text:"Rejoice always, pray continually, give thanks in all circumstances; for this is God's will for you in Christ Jesus."},
+  ],
+  "2 Thessalonians":[
+    {ref:"2 Thessalonians 3:3",text:"But the Lord is faithful, and he will strengthen you and protect you from the evil one."},
+    {ref:"2 Thessalonians 3:16",text:"Now may the Lord of peace himself give you peace at all times and in every way. The Lord be with all of you."},
+  ],
+  "1 Timothy":[
+    {ref:"1 Timothy 2:5",text:"For there is one God and one mediator between God and mankind, the man Christ Jesus."},
+    {ref:"1 Timothy 4:12",text:"Don't let anyone look down on you because you are young, but set an example for the believers in speech, in conduct, in love, in faith and in purity."},
+    {ref:"1 Timothy 6:6",text:"But godliness with contentment is great gain."},
+  ],
+  "2 Timothy":[
+    {ref:"2 Timothy 1:7",text:"For the Spirit God gave us does not make us timid, but gives us power, love and self-discipline."},
+    {ref:"2 Timothy 2:15",text:"Do your best to present yourself to God as one approved, a worker who does not need to be ashamed and who correctly handles the word of truth."},
+    {ref:"2 Timothy 3:16",text:"All Scripture is God-breathed and is useful for teaching, rebuking, correcting and training in righteousness."},
+    {ref:"2 Timothy 4:7",text:"I have fought the good fight, I have finished the race, I have kept the faith."},
+  ],
+  "Titus":[
+    {ref:"Titus 2:11",text:"For the grace of God has appeared that offers salvation to all people."},
+    {ref:"Titus 3:5",text:"He saved us, not because of righteous things we had done, but because of his mercy."},
+  ],
+  "Philemon":[
+    {ref:"Philemon 1:6",text:"I pray that your partnership with us in the faith may be effective in deepening your understanding of every good thing we share for the sake of Christ."},
+  ],
+  "Hebrews":[
+    {ref:"Hebrews 4:12",text:"For the word of God is alive and active. Sharper than any double-edged sword, it penetrates even to dividing soul and spirit, joints and marrow; it judges the thoughts and attitudes of the heart."},
+    {ref:"Hebrews 11:1",text:"Now faith is confidence in what we hope for and assurance about what we do not see."},
+    {ref:"Hebrews 11:6",text:"And without faith it is impossible to please God, because anyone who comes to him must believe that he exists and that he rewards those who earnestly seek him."},
+    {ref:"Hebrews 12:1",text:"Therefore, since we are surrounded by such a great cloud of witnesses, let us throw off everything that hinders and the sin that so easily entangles. And let us run with perseverance the race marked out for us."},
+    {ref:"Hebrews 12:2",text:"Fixing our eyes on Jesus, the pioneer and perfecter of faith."},
+    {ref:"Hebrews 13:5",text:"God has said, 'Never will I leave you; never will I forsake you.'"},
+    {ref:"Hebrews 13:8",text:"Jesus Christ is the same yesterday and today and forever."},
+  ],
+  "James":[
+    {ref:"James 1:2-3",text:"Consider it pure joy, my brothers and sisters, whenever you face trials of many kinds, because you know that the testing of your faith produces perseverance."},
+    {ref:"James 1:17",text:"Every good and perfect gift is from above, coming down from the Father of the heavenly lights, who does not change like shifting shadows."},
+    {ref:"James 4:7",text:"Submit yourselves, then, to God. Resist the devil, and he will flee from you."},
+    {ref:"James 4:8",text:"Come near to God and he will come near to you."},
+  ],
+  "1 Peter":[
+    {ref:"1 Peter 2:9",text:"But you are a chosen people, a royal priesthood, a holy nation, God's special possession, that you may declare the praises of him who called you out of darkness into his wonderful light."},
+    {ref:"1 Peter 3:15",text:"Always be prepared to give an answer to everyone who asks you to give the reason for the hope that you have."},
+    {ref:"1 Peter 5:7",text:"Cast all your anxiety on him because he cares for you."},
+    {ref:"1 Peter 5:8",text:"Be sober-minded; be watchful. Your adversary the devil prowls around like a roaring lion, seeking someone to devour."},
+  ],
+  "2 Peter":[
+    {ref:"2 Peter 1:3",text:"His divine power has given us everything we need for a godly life through our knowledge of him who called us by his own glory and goodness."},
+    {ref:"2 Peter 3:9",text:"The Lord is not slow in keeping his promise, as some understand slowness. Instead he is patient with you, not wanting anyone to perish, but everyone to come to repentance."},
+  ],
+  "1 John":[
+    {ref:"1 John 1:9",text:"If we confess our sins, he is faithful and just and will forgive us our sins and purify us from all unrighteousness."},
+    {ref:"1 John 4:7",text:"Dear friends, let us love one another, for love comes from God. Everyone who loves has been born of God and knows God."},
+    {ref:"1 John 4:8",text:"Whoever does not love does not know God, because God is love."},
+    {ref:"1 John 4:19",text:"We love because he first loved us."},
+    {ref:"1 John 5:4",text:"For everyone born of God overcomes the world. This is the victory that has overcome the world, even our faith."},
+  ],
+  "2 John":[
+    {ref:"2 John 1:6",text:"And this is love: that we walk in obedience to his commands."},
+  ],
+  "3 John":[
+    {ref:"3 John 1:4",text:"I have no greater joy than to hear that my children are walking in the truth."},
+  ],
+  "Jude":[
+    {ref:"Jude 1:20",text:"But you, dear friends, by building yourselves up in your most holy faith and praying in the Holy Spirit, keep yourselves in God's love."},
+    {ref:"Jude 1:24",text:"To him who is able to keep you from stumbling and to present you before his glorious presence without fault and with great joy — to the only God our Savior be glory, majesty, power and authority."},
+  ],
+  "Revelation":[
+    {ref:"Revelation 1:8",text:"'I am the Alpha and the Omega,' says the Lord God, 'who is, and who was, and who is to come, the Almighty.'"},
+    {ref:"Revelation 3:20",text:"Here I am! I stand at the door and knock. If anyone hears my voice and opens the door, I will come in and eat with that person, and they with me."},
+    {ref:"Revelation 21:4",text:"He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain, for the old order of things has passed away."},
+    {ref:"Revelation 22:13",text:"I am the Alpha and the Omega, the First and the Last, the Beginning and the End."},
+    {ref:"Revelation 22:20",text:"He who testifies to these things says, 'Yes, I am coming soon.' Amen. Come, Lord Jesus."},
+  ],
+};
+window.BOOKS = Object.keys(window.ALL_VERSES);
+window.VERSES = Object.values(window.ALL_VERSES).flat();
+console.log("Bible loaded:", window.BOOKS.length, "books,", window.VERSES.length, "verses");
+</script>
+
+<!-- ══════════════════════════════════════════════════════════════
+     REACT APP — small JSX component only (compiles fast)
+══════════════════════════════════════════════════════════════ -->
+<script type="text/babel">
+const{useState,useEffect,useRef}=React;
+const ALL_VERSES=window.ALL_VERSES, BOOKS=window.BOOKS, VERSES=window.VERSES;
+
+function chunkVerse(t){const w=t.split(" "),o=[];for(let i=0;i<w.length;i+=4)o.push(w.slice(i,i+4).join(" "));return o;}
+function makeBlanks(t){return t.split(" ").map(w=>{const skip=w.length<=2||(w.endsWith(",")&&w.length<=3);const blank=!skip&&Math.random()<0.4;return blank?{word:w.replace(/[,.]$/,""),blank:true,punct:w.match(/[,.]$/)?.[0]||""}:{word:w,blank:false,punct:""}});}
+function getSavedStars(){try{return parseInt(localStorage.getItem("bma_stars")||"0");}catch{return 0;}}
+function saveStars(n){try{localStorage.setItem("bma_stars",n);}catch{}}
+
+function App(){
+  const[screen,setScreen]=useState("welcome");
+  const[verse,setVerse]=useState(VERSES[0]);
+  const[technique,setTechnique]=useState("read");
+  const[chunkIndex,setChunkIndex]=useState(0);
+  const[revealed,setRevealed]=useState([]);
+  const[blanks,setBlanks]=useState([]);
+  const[inputs,setInputs]=useState({});
+  const[checked,setChecked]=useState(false);
+  const[typeInput,setTypeInput]=useState("");
+  const[typeChecked,setTypeChecked]=useState(false);
+  const[quizAnswer,setQuizAnswer]=useState("");
+  const[quizOptions,setQuizOptions]=useState([]);
+  const[quizCorrect,setQuizCorrect]=useState(null);
+  const[quizMode,setQuizMode]=useState("ref");
+  const[stars,setStars]=useState(getSavedStars);
+  const[celebrating,setCelebrating]=useState(false);
+  const[message,setMessage]=useState("");
+  const[bookFilter,setBookFilter]=useState("");
+  const[searchQ,setSearchQ]=useState("");
+
+  const chunks=chunkVerse(verse.text);
+  useEffect(()=>{saveStars(stars);},[stars]);
+  useEffect(()=>{reset();},[verse,technique]);
+
+  function reset(){
+    setChunkIndex(0);setRevealed([]);setBlanks(makeBlanks(verse.text));
+    setInputs({});setChecked(false);setTypeInput("");setTypeChecked(false);
+    setQuizAnswer("");setQuizCorrect(null);setMessage("");
+    genQuiz();
+  }
+  function genQuiz(){
+    const mode=Math.random()>.5?"ref":"verse"; setQuizMode(mode);
+    const others=VERSES.filter(v=>v.ref!==verse.ref).sort(()=>Math.random()-.5).slice(0,3);
+    setQuizOptions([...others,verse].sort(()=>Math.random()-.5));
+  }
+  function celebrate(){setCelebrating(true);setStars(s=>s+1);setTimeout(()=>setCelebrating(false),1800);}
+
+  function checkBlanks(){
+    setChecked(true);
+    let all=true;
+    blanks.forEach((b,i)=>{if(b.blank){const v=(inputs[i]||"").trim().toLowerCase().replace(/[,.!?]/g,"");if(v!==b.word.toLowerCase())all=false;}});
+    if(all){celebrate();setMessage("Perfect! All blanks correct! 🎉");}
+    else setMessage("Check the red words and try again! 💪");
+  }
+  function checkType(){
+    setTypeChecked(true);
+    const clean=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+    if(clean(typeInput)===clean(verse.text)){celebrate();setMessage("Amazing! You typed it perfectly! 🏆");}
+    else setMessage("Not quite — check for missing words! Keep going! 💪");
+  }
+  function handleQuizPick(opt){
+    setQuizAnswer(opt.ref);
+    const ok=opt.ref===verse.ref; setQuizCorrect(ok);
+    if(ok){celebrate();setMessage("Correct! Well done! 🎊");}
+    else setMessage(`Answer: ${verse.ref}. Keep practicing! 💡`);
+  }
+
+  const filteredVerses=VERSES.filter(v=>{
+    const bookMatch=!bookFilter||BOOKS.find(b=>ALL_VERSES[b].some(x=>x.ref===v.ref))===bookFilter;
+    const q=searchQ.toLowerCase();
+    return bookMatch&&(!q||v.ref.toLowerCase().includes(q)||v.text.toLowerCase().includes(q));
+  });
+  const progress=Math.round(((chunkIndex+1)/chunks.length)*100);
+
+  const BG="linear-gradient(160deg,#0a0f1e 0%,#0f172a 40%,#1a1040 75%,#0a0f1e 100%)";
+  const Stars=()=><div style={{position:"fixed",inset:0,pointerEvents:"none",zIndex:0}}>{[...Array(45)].map((_,i)=><div key={i} style={{position:"absolute",width:Math.random()*2.5+.5+"px",height:Math.random()*2.5+.5+"px",borderRadius:"50%",background:"#fff",opacity:Math.random()*.5+.1,top:Math.random()*100+"%",left:Math.random()*100+"%",animation:`twinkle ${Math.random()*5+2}s ease-in-out infinite`,animationDelay:Math.random()*5+"s"}}/>)}</div>;
+
+  /* ═══════════ WELCOME / AUTHOR PAGE ═══════════ */
+  if(screen==="welcome") return(
+    <div style={{minHeight:"100vh",background:BG,overflowY:"auto",position:"relative"}}>
+      <Stars/>
+      <div style={{position:"absolute",top:"4%",left:"50%",transform:"translateX(-50%)",width:300,height:300,borderRadius:"50%",background:"radial-gradient(circle,rgba(251,191,36,.09) 0%,transparent 70%)",pointerEvents:"none",zIndex:0}}/>
+      <div style={{position:"relative",zIndex:1,maxWidth:480,margin:"0 auto",padding:"40px 22px 64px"}}>
+
+        {/* Hero */}
+        <div style={{textAlign:"center",marginBottom:32,animation:"fadeUp .6s ease"}}>
+          <div style={{fontSize:76,marginBottom:10,filter:"drop-shadow(0 0 28px rgba(251,191,36,.65))",lineHeight:1}}>✝️</div>
+          <h1 style={{fontSize:"clamp(26px,7vw,40px)",fontWeight:"bold",margin:"0 0 8px",lineHeight:1.15,background:"linear-gradient(90deg,#fbbf24,#fde68a,#f472b6,#a78bfa,#fbbf24)",backgroundSize:"300%",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",animation:"shimmer 5s linear infinite"}}>Bible Memory Helper</h1>
+          <p style={{color:"#94a3b8",fontSize:16,margin:0,fontStyle:"italic"}}>"Thy word have I hid in mine heart" — Psalm 119:11</p>
+        </div>
+
+        {/* Author Welcome Letter */}
+        <div style={{background:"linear-gradient(135deg,rgba(251,191,36,.07),rgba(168,85,247,.07))",border:"1px solid rgba(251,191,36,.22)",borderRadius:22,padding:"28px 24px",marginBottom:26,animation:"fadeUp .6s .1s ease both",position:"relative",overflow:"hidden"}}>
+          <div style={{position:"absolute",top:-14,left:12,fontSize:110,color:"rgba(251,191,36,.07)",fontFamily:"Georgia,serif",lineHeight:1,userSelect:"none",pointerEvents:"none"}}>"</div>
+
+          {/* Author row */}
+          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:22}}>
+            <div style={{width:60,height:60,borderRadius:"50%",background:"linear-gradient(135deg,#7c3aed,#fbbf24)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,flexShrink:0,boxShadow:"0 0 0 3px rgba(251,191,36,.3)"}}>🙏</div>
+            <div>
+              <div style={{fontWeight:"bold",fontSize:18,color:"#fbbf24"}}>Malick Sawadogo</div>
+              <div style={{color:"#94a3b8",fontSize:13}}>Author · Kingdom Builder · Servant of God</div>
+            </div>
+          </div>
+
+          <p style={{fontSize:16,lineHeight:1.9,color:"#e2e8f0",marginBottom:14,position:"relative",zIndex:1}}>Welcome, dear friend! 🌟</p>
+          <p style={{fontSize:15,lineHeight:1.85,color:"#cbd5e1",marginBottom:14,position:"relative",zIndex:1}}>
+            My name is <strong style={{color:"#fbbf24"}}>Malick Sawadogo</strong>, and I created this app out of a deep calling — a burning desire to see God's Word alive in the hearts of people everywhere, of every age and every walk of life.
+          </p>
+          <p style={{fontSize:15,lineHeight:1.85,color:"#cbd5e1",marginBottom:14,position:"relative",zIndex:1}}>
+            Whether you are a <strong style={{color:"#a78bfa"}}>young child</strong> discovering the Bible for the first time, a <strong style={{color:"#a78bfa"}}>teenager</strong> growing in your faith, a <strong style={{color:"#a78bfa"}}>parent</strong> raising your family in God's Word, or a beloved <strong style={{color:"#a78bfa"}}>grandparent</strong> whose heart is rich with years of wisdom — <em>this app was made for you.</em>
+          </p>
+          <p style={{fontSize:15,lineHeight:1.85,color:"#cbd5e1",marginBottom:14,position:"relative",zIndex:1}}>
+            I believe that memorizing Scripture is one of the most powerful things any person can do. When God's Word is hidden in your heart, no storm in life can ever take it away. It guides you in darkness, comforts you in pain, and fills you with a hope that never fades.
+          </p>
+          <p style={{fontSize:15,lineHeight:1.85,color:"#cbd5e1",marginBottom:20,position:"relative",zIndex:1}}>
+            My mission is simple: <strong style={{color:"#fde68a"}}>to expand the Kingdom of Heaven — one verse, one heart, one life at a time.</strong> Every soul that hides God's Word in their heart is a new light in this world. And together, we shine brighter.
+          </p>
+
+          {/* Anchor verse */}
+          <div style={{background:"rgba(251,191,36,.08)",border:"1px solid rgba(251,191,36,.2)",borderRadius:14,padding:"14px 18px",position:"relative",zIndex:1,marginBottom:18}}>
+            <p style={{fontSize:14,color:"#fef3c7",lineHeight:1.75,margin:"0 0 4px",fontStyle:"italic"}}>"Go therefore and make disciples of all nations… teaching them to observe all that I have commanded you. And behold, I am with you always, to the end of the age."</p>
+            <p style={{fontSize:13,color:"#fbbf24",margin:0,fontWeight:"bold"}}>— Matthew 28:19-20</p>
+          </div>
+
+          {/* Signature */}
+          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6}}>
+            <div style={{flex:1,height:1,background:"rgba(255,255,255,.08)"}}/>
+            <span style={{color:"#64748b",fontSize:13,fontStyle:"italic"}}>With love &amp; faith,</span>
+            <div style={{flex:1,height:1,background:"rgba(255,255,255,.08)"}}/>
+          </div>
+          <p style={{textAlign:"right",color:"#fbbf24",fontSize:19,fontStyle:"italic",fontWeight:"bold",position:"relative",zIndex:1,margin:0}}>Malick Sawadogo ✝️</p>
+        </div>
+
+        {/* Clickable Mission Pillars */}
+        <div style={{marginBottom:26,animation:"fadeUp .6s .2s ease both"}}>
+          <p style={{color:"#64748b",fontSize:13,textAlign:"center",marginBottom:12,fontStyle:"italic"}}>Tap a group to start with verses chosen just for you 👇</p>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:11}}>
+            {[
+              {icon:"👶",title:"For Children",desc:"Short, joyful & easy to learn",color:"#22c55e",glow:"rgba(34,197,94,.15)",border:"rgba(34,197,94,.35)",
+                refs:["Psalm 23:1","John 3:16","Philippians 4:13","Matthew 5:9","Psalm 56:3","Luke 6:31","Genesis 1:1","Matthew 19:26","Psalm 118:24","Proverbs 22:6","1 John 4:19","Mark 10:27"]},
+              {icon:"👴",title:"For Elderly",desc:"Timeless comfort & wisdom",color:"#f472b6",glow:"rgba(244,114,182,.15)",border:"rgba(244,114,182,.35)",
+                refs:["Psalm 23:4","Isaiah 40:31","Psalm 46:1","Romans 8:28","Lamentations 3:22-23","Psalm 121:1-2","Hebrews 13:8","Isaiah 41:10","Psalm 91:1","John 14:27","Psalm 139:14","Romans 8:38-39"]},
+              {icon:"🌍",title:"For Everyone",desc:"All 66 books • All ages",color:"#a78bfa",glow:"rgba(167,139,250,.15)",border:"rgba(167,139,250,.35)",
+                refs:null},
+              {icon:"👑",title:"For the Kingdom",desc:"Share the Gospel & shine",color:"#fbbf24",glow:"rgba(251,191,36,.15)",border:"rgba(251,191,36,.35)",
+                refs:["Matthew 28:19-20","Acts 1:8","Mark 16:15","Romans 1:16","John 3:17","Acts 4:12","Isaiah 55:11","Romans 10:9","Joel 2:32","1 Peter 2:9","Daniel 12:3","Micah 6:8","Jeremiah 29:11","John 15:13"]},
+            ].map(p=>{
+              function handlePillar(){
+                if(!p.refs){
+                  setSearchQ(""); setBookFilter(""); setScreen("browse");
+                } else {
+                  const pool=VERSES.filter(v=>p.refs.includes(v.ref));
+                  const pick=pool.length>0?pool[Math.floor(Math.random()*pool.length)]:VERSES[0];
+                  setVerse(pick);
+                  setScreen("practice");
+                }
+              }
+              return(
+                <button key={p.title} className="btn" onClick={handlePillar} style={{background:p.glow,border:"1.5px solid "+p.border,borderRadius:18,padding:"18px 14px",textAlign:"center",cursor:"pointer",transition:"all .2s",boxShadow:"0 0 0 0 "+p.glow}}>
+                  <div style={{fontSize:34,marginBottom:7}}>{p.icon}</div>
+                  <div style={{fontWeight:"bold",color:"#f1f5f9",fontSize:15,marginBottom:4}}>{p.title}</div>
+                  <div style={{color:"#94a3b8",fontSize:12,lineHeight:1.5,marginBottom:10}}>{p.desc}</div>
+                  <div style={{display:"inline-block",padding:"4px 14px",borderRadius:20,background:p.glow,border:"1px solid "+p.border,color:p.color,fontSize:12,fontWeight:"bold"}}>
+                    {p.refs?"Start →":"Browse All →"}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Stars */}
+        {stars>0&&<div style={{textAlign:"center",marginBottom:20}}><div style={{display:"inline-flex",alignItems:"center",gap:10,padding:"11px 24px",background:"rgba(251,191,36,.1)",border:"1px solid rgba(251,191,36,.3)",borderRadius:30}}><span style={{fontSize:22}}>{"⭐".repeat(Math.min(stars,10))}</span><span style={{color:"#fbbf24",fontWeight:"bold",fontSize:16}}>{stars} star{stars!==1?"s":""} earned!</span></div></div>}
+
+        {/* Buttons */}
+        <div style={{display:"flex",flexDirection:"column",gap:13,animation:"fadeUp .6s .3s ease both"}}>
+          <button className="btn" onClick={()=>setScreen("practice")} style={{padding:"20px",borderRadius:18,fontSize:20,fontFamily:"Georgia,serif",fontWeight:"bold",background:"linear-gradient(135deg,#fbbf24,#f59e0b)",color:"#0a0f1e",boxShadow:"0 6px 28px rgba(251,191,36,.4)",animation:"pulse 2.5s ease infinite"}}>📖 Begin Memorizing</button>
+          <button className="btn" onClick={()=>setScreen("browse")} style={{padding:"17px",borderRadius:18,fontSize:17,fontFamily:"Georgia,serif",background:"rgba(255,255,255,.07)",color:"#f1f5f9",border:"1px solid rgba(255,255,255,.16)"}}>📜 Browse All {VERSES.length} Verses ({BOOKS.length} Books)</button>
+          <button className="btn" onClick={()=>{setVerse(VERSES[Math.floor(Math.random()*VERSES.length)]);setScreen("practice");}} style={{padding:"16px",borderRadius:18,fontSize:17,fontFamily:"Georgia,serif",background:"rgba(168,85,247,.13)",color:"#d8b4fe",border:"1px solid rgba(168,85,247,.28)"}}>🎲 Surprise Me with a Verse</button>
+        </div>
+
+        <p style={{marginTop:28,textAlign:"center",color:"#1e3a5f",fontSize:12,lineHeight:2}}>
+          {BOOKS.length} Bible books · {VERSES.length} verses · 5 memory methods · AI Coach<br/>
+          <span>Created with ❤️ by Malick Sawadogo · For the glory of God</span>
+        </p>
+      </div>
+    </div>
+  );
+
+  /* ═══════════ BROWSE SCREEN ═══════════ */
+  if(screen==="browse") return(
+    <div style={{minHeight:"100vh",background:BG,display:"flex",flexDirection:"column"}}>
+      <div style={{padding:"14px 16px",display:"flex",alignItems:"center",gap:10,borderBottom:"1px solid rgba(255,255,255,.1)",position:"sticky",top:0,background:"rgba(10,15,30,.96)",backdropFilter:"blur(12px)",zIndex:10}}>
+        <button className="btn" onClick={()=>setScreen("welcome")} style={{padding:"8px 14px",borderRadius:10,background:"rgba(255,255,255,.1)",color:"#f1f5f9",fontSize:16,border:"1px solid rgba(255,255,255,.15)"}}>← Back</button>
+        <h2 style={{fontSize:19,fontWeight:"bold",color:"#fbbf24",flex:1}}>All Bible Verses</h2>
+        <span style={{color:"#64748b",fontSize:13}}>{BOOKS.length} books</span>
+      </div>
+      <div style={{padding:"14px 16px",display:"flex",flexDirection:"column",gap:9,borderBottom:"1px solid rgba(255,255,255,.08)"}}>
+        <input value={searchQ} onChange={e=>setSearchQ(e.target.value)} placeholder="🔍 Search verse or reference…" style={{width:"100%",background:"rgba(255,255,255,.08)",border:"1px solid rgba(255,255,255,.18)",borderRadius:12,padding:"11px 16px",color:"#f1f5f9",fontSize:16,boxSizing:"border-box"}}/>
+        <div style={{display:"flex",gap:8}}>
+          <select value={bookFilter} onChange={e=>setBookFilter(e.target.value)} style={{flex:1,background:"rgba(255,255,255,.08)",border:"1px solid rgba(255,255,255,.18)",borderRadius:12,padding:"10px 14px",color:bookFilter?"#fbbf24":"#94a3b8",fontSize:14}}>
+            <option value="">📖 All {BOOKS.length} Books</option>
+            {BOOKS.map(b=><option key={b} value={b} style={{background:"#1e1b4b",color:"#f1f5f9"}}>{b} ({ALL_VERSES[b].length})</option>)}
+          </select>
+          <button className="btn" onClick={()=>{setVerse(VERSES[Math.floor(Math.random()*VERSES.length)]);setScreen("practice");}} style={{padding:"10px 14px",borderRadius:12,fontSize:14,fontFamily:"Georgia,serif",background:"rgba(251,191,36,.15)",border:"1px solid rgba(251,191,36,.35)",color:"#fbbf24",fontWeight:"bold",whiteSpace:"nowrap"}}>🎲 Random</button>
+          {(searchQ||bookFilter)&&<button className="btn" onClick={()=>{setSearchQ("");setBookFilter("");}} style={{padding:"10px 12px",borderRadius:12,fontSize:14,background:"rgba(255,255,255,.08)",color:"#94a3b8",border:"1px solid rgba(255,255,255,.1)"}}>✕</button>}
+        </div>
+      </div>
+      <div style={{flex:1,overflowY:"auto",padding:"10px 16px 40px"}}>
+        <p style={{fontSize:13,color:"#64748b",marginBottom:10}}>{filteredVerses.length} verse{filteredVerses.length!==1?"s":""} found</p>
+        {filteredVerses.map(v=>(
+          <button key={v.ref} className="btn" onClick={()=>{setVerse(v);setScreen("practice");}} style={{width:"100%",textAlign:"left",padding:"13px 16px",marginBottom:8,borderRadius:14,background:v.ref===verse.ref?"rgba(251,191,36,.12)":"rgba(255,255,255,.05)",border:v.ref===verse.ref?"1.5px solid rgba(251,191,36,.5)":"1px solid rgba(255,255,255,.09)"}}>
+            <div style={{fontWeight:"bold",color:"#fbbf24",fontSize:15,marginBottom:3}}>{v.ref}{v.ref===verse.ref?" ✓":""}</div>
+            <div style={{color:"#94a3b8",fontSize:13,lineHeight:1.5,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{v.text}</div>
+          </button>
+        ))}
+        {filteredVerses.length===0&&<p style={{textAlign:"center",color:"#475569",marginTop:40,fontSize:16}}>No verses found. Try a different search.</p>}
+      </div>
+    </div>
+  );
+
+  /* ═══════════ PRACTICE SCREEN ═══════════ */
+  const TABS=[{id:"read",label:"📖 Read"},{id:"chunk",label:"🧩 Chunks"},{id:"fill",label:"✏️ Blanks"},{id:"type",label:"⌨️ Type"},{id:"quiz",label:"🎯 Quiz"}];
+  return(
+    <div style={{minHeight:"100vh",background:BG,display:"flex",flexDirection:"column"}}>
+      {celebrating&&<div style={{position:"fixed",inset:0,display:"flex",alignItems:"center",justifyContent:"center",zIndex:100,pointerEvents:"none",fontSize:90,animation:"pop 1.8s ease-out forwards"}}>🌟</div>}
+
+      {/* Top bar */}
+      <div style={{padding:"12px 14px",display:"flex",alignItems:"center",gap:9,borderBottom:"1px solid rgba(255,255,255,.1)",position:"sticky",top:0,background:"rgba(10,15,30,.96)",backdropFilter:"blur(12px)",zIndex:10}}>
+        <button className="btn" onClick={()=>setScreen("welcome")} style={{padding:"8px 12px",borderRadius:10,background:"rgba(255,255,255,.1)",color:"#f1f5f9",fontSize:15,border:"1px solid rgba(255,255,255,.15)"}}>← Home</button>
+        <div style={{flex:1,minWidth:0}}>
+          <div style={{fontWeight:"bold",color:"#fbbf24",fontSize:14,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{verse.ref}</div>
+          <div style={{color:"#475569",fontSize:11}}>{BOOKS.length} books · {VERSES.length} verses</div>
+        </div>
+        <button className="btn" onClick={()=>setScreen("browse")} style={{padding:"7px 12px",borderRadius:10,background:"rgba(251,191,36,.12)",color:"#fbbf24",fontSize:13,border:"1px solid rgba(251,191,36,.3)",whiteSpace:"nowrap"}}>📜 Change</button>
+        <div style={{display:"flex",alignItems:"center",gap:3,background:"rgba(251,191,36,.1)",border:"1px solid rgba(251,191,36,.25)",borderRadius:20,padding:"6px 12px"}}>
+          <span style={{fontSize:15}}>⭐</span><span style={{color:"#fbbf24",fontWeight:"bold",fontSize:15}}>{stars}</span>
+        </div>
+      </div>
+
+      <div style={{flex:1,overflowY:"auto",padding:"16px 16px 48px",maxWidth:700,margin:"0 auto",width:"100%"}}>
+
+        {/* Verse card */}
+        <div style={{background:"rgba(251,191,36,.08)",border:"1px solid rgba(251,191,36,.22)",borderRadius:18,padding:"18px 20px",marginBottom:14,animation:"fadeUp .4s ease"}}>
+          <p style={{fontSize:"clamp(15px,4vw,19px)",lineHeight:1.8,margin:"0 0 8px",color:"#fef3c7"}}>"{verse.text}"</p>
+          <p style={{margin:0,color:"#fbbf24",fontWeight:"bold",fontSize:16}}>— {verse.ref}</p>
+        </div>
+
+        {/* Technique tabs */}
+        <div style={{marginBottom:14,overflowX:"auto",paddingBottom:2}}>
+          <div style={{display:"flex",gap:7,width:"max-content"}}>
+            {TABS.map(t=><button key={t.id} className="btn" onClick={()=>setTechnique(t.id)} style={{padding:"9px 15px",borderRadius:30,fontSize:14,fontFamily:"Georgia,serif",whiteSpace:"nowrap",background:technique===t.id?"linear-gradient(135deg,#fbbf24,#f59e0b)":"rgba(255,255,255,.07)",color:technique===t.id?"#0a0f1e":"#cbd5e1",border:technique===t.id?"none":"1px solid rgba(255,255,255,.13)",fontWeight:technique===t.id?"bold":"normal"}}>{t.label}</button>)}
+          </div>
+        </div>
+
+        {/* READ */}
+        {technique==="read"&&<div style={{animation:"fadeUp .35s ease"}}>
+          <div style={{background:"rgba(255,255,255,.05)",borderRadius:18,padding:24,border:"1px solid rgba(255,255,255,.1)",textAlign:"center"}}>
+            <p style={{fontSize:17,color:"#94a3b8",marginBottom:20,lineHeight:1.65}}>📖 Read the verse slowly, <strong style={{color:"#f1f5f9"}}>three times</strong> out loud.<br/><span style={{fontSize:14}}>Tap each circle when done!</span></p>
+            <div style={{display:"flex",gap:16,justifyContent:"center",marginBottom:18}}>
+              {[1,2,3].map(n=><div key={n} onClick={()=>{if(!revealed.includes(n)){setRevealed(r=>[...r,n]);if(n===3){celebrate();setMessage("3 readings done! Great job! 🌟");}}}} style={{width:68,height:68,borderRadius:"50%",background:revealed.includes(n)?"linear-gradient(135deg,#22c55e,#16a34a)":"rgba(255,255,255,.1)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,cursor:"pointer",border:"2px solid rgba(255,255,255,.2)",transition:"all .3s",userSelect:"none"}}>{revealed.includes(n)?"✓":n}</div>)}
+            </div>
+            {message&&<p style={{color:"#86efac",fontSize:18,fontWeight:"bold"}}>{message}</p>}
+          </div>
+        </div>}
+
+        {/* CHUNKS */}
+        {technique==="chunk"&&<div style={{animation:"fadeUp .35s ease"}}>
+          <p style={{color:"#94a3b8",fontSize:14,marginBottom:11}}>🧩 Learn one small piece at a time!</p>
+          <div style={{display:"flex",flexDirection:"column",gap:8,marginBottom:13}}>
+            {chunks.map((c,i)=><div key={i} style={{padding:"13px 17px",borderRadius:13,background:i<=chunkIndex?"rgba(251,191,36,.1)":"rgba(255,255,255,.03)",border:i===chunkIndex?"2px solid #fbbf24":i<chunkIndex?"1px solid rgba(34,197,94,.4)":"1px solid rgba(255,255,255,.07)",opacity:i>chunkIndex?.28:1,transition:"all .35s",fontSize:"clamp(15px,3.5vw,18px)",color:i<=chunkIndex?"#fef9c3":"#94a3b8"}}>{i<chunkIndex?"✅ ":i===chunkIndex?"👉 ":"🔒 "}{c}</div>)}
+          </div>
+          <div style={{display:"flex",gap:10,alignItems:"center"}}>
+            <button className="btn" disabled={chunkIndex<=0} onClick={()=>setChunkIndex(i=>i-1)} style={{padding:"12px 20px",borderRadius:12,background:"rgba(255,255,255,.1)",color:"#fff",fontSize:22,opacity:chunkIndex<=0?.3:1}}>◀</button>
+            <div style={{flex:1,background:"rgba(255,255,255,.1)",borderRadius:99,height:11,overflow:"hidden"}}><div style={{height:"100%",width:progress+"%",background:"linear-gradient(90deg,#fbbf24,#f472b6)",transition:"width .4s"}}/></div>
+            <button className="btn" disabled={chunkIndex>=chunks.length-1} onClick={()=>{if(chunkIndex<chunks.length-1)setChunkIndex(i=>i+1);if(chunkIndex===chunks.length-2){celebrate();setMessage("All chunks learned! 🎉");}}} style={{padding:"12px 20px",borderRadius:12,background:"linear-gradient(135deg,#fbbf24,#f59e0b)",color:"#0a0f1e",fontSize:22,fontWeight:"bold",opacity:chunkIndex>=chunks.length-1?.3:1}}>▶</button>
+          </div>
+          {message&&<p style={{marginTop:11,color:"#86efac",fontSize:17}}>{message}</p>}
+        </div>}
+
+        {/* FILL */}
+        {technique==="fill"&&<div style={{animation:"fadeUp .35s ease"}}>
+          <p style={{color:"#94a3b8",fontSize:14,marginBottom:13}}>✏️ Fill in the missing words!</p>
+          <div style={{background:"rgba(255,255,255,.05)",borderRadius:17,padding:"17px 15px",border:"1px solid rgba(255,255,255,.1)",lineHeight:2.7,fontSize:"clamp(15px,3vw,18px)"}}>
+            {blanks.map((b,i)=>{
+              if(!b.blank)return<span key={i} style={{color:"#fef3c7"}}>{b.word}{b.punct} </span>;
+              const val=inputs[i]||"",ok=val.trim().toLowerCase().replace(/[,.!?]/g,"")===b.word.toLowerCase();
+              return<span key={i} style={{display:"inline-flex",alignItems:"center"}}>
+                <input value={val} onChange={e=>setInputs(inp=>({...inp,[i]:e.target.value}))} placeholder="___" style={{width:Math.max(b.word.length*11+16,62)+"px",background:checked?(ok?"rgba(34,197,94,.2)":"rgba(239,68,68,.2)"):"rgba(255,255,255,.1)",border:checked?(ok?"1.5px solid #22c55e":"1.5px solid #ef4444"):"1.5px solid rgba(255,255,255,.22)",borderRadius:8,padding:"3px 8px",color:"#fff",fontSize:"inherit",textAlign:"center",margin:"0 2px"}}/>
+                {b.punct}{" "}
+              </span>;
+            })}
+          </div>
+          <div style={{display:"flex",gap:10,marginTop:13,flexWrap:"wrap"}}>
+            <button className="btn" onClick={checkBlanks} style={{padding:"12px 24px",borderRadius:12,fontSize:16,fontFamily:"Georgia,serif",background:"linear-gradient(135deg,#fbbf24,#f59e0b)",color:"#0a0f1e",fontWeight:"bold"}}>Check ✓</button>
+            <button className="btn" onClick={()=>{setBlanks(makeBlanks(verse.text));setInputs({});setChecked(false);setMessage("");}} style={{padding:"12px 17px",borderRadius:12,fontSize:15,fontFamily:"Georgia,serif",background:"rgba(255,255,255,.1)",color:"#fff"}}>New Blanks 🔄</button>
+          </div>
+          {message&&<p style={{marginTop:11,color:message.startsWith("Perfect")?"#86efac":"#fca5a5",fontSize:17}}>{message}</p>}
+        </div>}
+
+        {/* TYPE */}
+        {technique==="type"&&<div style={{animation:"fadeUp .35s ease"}}>
+          <p style={{color:"#94a3b8",fontSize:14,marginBottom:13}}>⌨️ Type the whole verse from memory!</p>
+          <textarea value={typeInput} onChange={e=>{setTypeInput(e.target.value);setTypeChecked(false);setMessage("");}} placeholder="Start typing the verse here…" rows={5} style={{width:"100%",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.14)",borderRadius:14,padding:"15px",color:"#fef3c7",fontSize:"clamp(15px,3vw,18px)",lineHeight:1.8,resize:"vertical",boxSizing:"border-box",marginBottom:4}}/>
+          {typeChecked&&<div style={{marginBottom:11,fontSize:14,color:"#94a3b8",lineHeight:1.65}}><strong style={{color:"#fbbf24"}}>Verse:</strong> {verse.text}</div>}
+          <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+            <button className="btn" onClick={checkType} style={{padding:"12px 24px",borderRadius:12,fontSize:16,fontFamily:"Georgia,serif",background:"linear-gradient(135deg,#fbbf24,#f59e0b)",color:"#0a0f1e",fontWeight:"bold"}}>Check It! ✓</button>
+            <button className="btn" onClick={()=>{setTypeInput("");setTypeChecked(false);setMessage("");}} style={{padding:"12px 16px",borderRadius:12,fontSize:15,fontFamily:"Georgia,serif",background:"rgba(255,255,255,.1)",color:"#fff"}}>Clear 🗑</button>
+          </div>
+          {message&&<p style={{marginTop:11,color:message.includes("Amazing")?"#86efac":"#fca5a5",fontSize:17}}>{message}</p>}
+        </div>}
+
+        {/* QUIZ */}
+        {technique==="quiz"&&<div style={{animation:"fadeUp .35s ease"}}>
+          {quizMode==="ref"?<>
+            <p style={{color:"#94a3b8",fontSize:14,marginBottom:11}}>🎯 Which reference belongs to this verse?</p>
+            <div style={{background:"rgba(251,191,36,.08)",border:"1px solid rgba(251,191,36,.22)",borderRadius:14,padding:"15px 17px",marginBottom:14,fontSize:"clamp(14px,3vw,18px)",color:"#fef3c7",lineHeight:1.75}}>"{verse.text}"</div>
+            <div style={{display:"flex",flexDirection:"column",gap:9}}>
+              {quizOptions.map(opt=>{const p=quizAnswer===opt.ref,c=opt.ref===verse.ref,s=!!quizAnswer;return<button key={opt.ref} className="btn" onClick={()=>!quizAnswer&&handleQuizPick(opt)} style={{padding:"13px 17px",borderRadius:13,fontSize:16,fontFamily:"Georgia,serif",textAlign:"left",background:s?(c?"rgba(34,197,94,.2)":p?"rgba(239,68,68,.2)":"rgba(255,255,255,.03)"):"rgba(255,255,255,.07)",border:s?(c?"1.5px solid #22c55e":p?"1.5px solid #ef4444":"1px solid rgba(255,255,255,.06)"):"1px solid rgba(255,255,255,.17)",color:"#f1f5f9",cursor:quizAnswer?"default":"pointer"}}>{s&&c?"✅ ":s&&p?"❌ ":"📌 "}{opt.ref}</button>;})}
+            </div>
+          </>:<>
+            <p style={{color:"#94a3b8",fontSize:14,marginBottom:11}}>🎯 Which verse matches this reference?</p>
+            <div style={{background:"rgba(251,191,36,.08)",border:"1px solid rgba(251,191,36,.22)",borderRadius:14,padding:"13px 17px",marginBottom:14,fontSize:22,fontWeight:"bold",color:"#fbbf24",textAlign:"center"}}>{verse.ref}</div>
+            <div style={{display:"flex",flexDirection:"column",gap:9}}>
+              {quizOptions.map(opt=>{const p=quizAnswer===opt.ref,c=opt.ref===verse.ref,s=!!quizAnswer;return<button key={opt.ref} className="btn" onClick={()=>!quizAnswer&&handleQuizPick(opt)} style={{padding:"13px 17px",borderRadius:13,fontSize:"clamp(13px,2.5vw,15px)",fontFamily:"Georgia,serif",textAlign:"left",lineHeight:1.65,background:s?(c?"rgba(34,197,94,.2)":p?"rgba(239,68,68,.2)":"rgba(255,255,255,.03)"):"rgba(255,255,255,.07)",border:s?(c?"1.5px solid #22c55e":p?"1.5px solid #ef4444":"1px solid rgba(255,255,255,.06)"):"1px solid rgba(255,255,255,.17)",color:"#f1f5f9",cursor:quizAnswer?"default":"pointer"}}>{s&&c?"✅ ":s&&p?"❌ ":"📖 "}"{opt.text}"</button>;})}
+            </div>
+          </>}
+          {message&&<p style={{marginTop:13,color:quizCorrect?"#86efac":"#fca5a5",fontSize:17}}>{message}</p>}
+          {quizAnswer&&<button className="btn" onClick={reset} style={{marginTop:13,padding:"12px 28px",borderRadius:12,fontSize:16,fontFamily:"Georgia,serif",background:"linear-gradient(135deg,#fbbf24,#f59e0b)",color:"#0a0f1e",fontWeight:"bold"}}>Next Question →</button>}
+        </div>}
+
+        <div style={{marginTop:26,padding:"13px 17px",background:"rgba(255,255,255,.03)",borderRadius:13,border:"1px solid rgba(255,255,255,.06)",color:"#475569",fontSize:13,lineHeight:1.9}}>
+          💡 <strong style={{color:"#64748b"}}>Tips:</strong> Say it aloud · Use hand gestures · Repeat before bed · Review tomorrow · Earn ⭐ stars!
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
