@@ -1,57 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 154" role="img" aria-label="Malick Sawadogo LLC">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 166" role="img" aria-label="Malick Sawadogo LLC">
   <defs>
-    <linearGradient id="msg" x1="0" y1="0" x2="0.35" y2="1">
+    <linearGradient id="mag" x1="0" y1="0" x2="0.35" y2="1">
       <stop offset="0" stop-color="#F7DE92"/><stop offset=".28" stop-color="#DDB257"/>
       <stop offset=".52" stop-color="#B7852F"/><stop offset=".72" stop-color="#E5C067"/>
       <stop offset="1" stop-color="#94671F"/>
     </linearGradient>
-    <linearGradient id="mss" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F2F3F5"/><stop offset=".45" stop-color="#A9AEB6"/>
-      <stop offset=".7" stop-color="#D9DCE0"/><stop offset="1" stop-color="#6E737B"/>
+    <linearGradient id="mag2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBE7A6"/><stop offset=".45" stop-color="#D6A84E"/><stop offset="1" stop-color="#9C6E24"/>
     </linearGradient>
-    <linearGradient id="msw" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#C08A3E"/><stop offset=".5" stop-color="#8A5A22"/><stop offset="1" stop-color="#5E3B14"/>
+    <linearGradient id="mas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F5F7"/><stop offset=".5" stop-color="#B3B8BF"/><stop offset="1" stop-color="#70757D"/>
     </linearGradient>
-    <filter id="msf" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="0.9" result="b"/>
-      <feSpecularLighting in="b" surfaceScale="2.6" specularConstant="0.9" specularExponent="18" lighting-color="#FFF4D6" result="sp">
-        <feDistantLight azimuth="235" elevation="48"/>
+    <filter id="maf" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="2.4" specularConstant="0.85" specularExponent="18" lighting-color="#FFF4D6" result="sp">
+        <feDistantLight azimuth="235" elevation="50"/>
       </feSpecularLighting>
       <feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
-      <feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3="0.55" k4="0" result="lit"/>
-      <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="sh"/>
-      <feOffset in="sh" dx="1.4" dy="2.2" result="sho"/>
+      <feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3="0.5" k4="0" result="lit"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="sh"/>
+      <feOffset in="sh" dx="1.3" dy="2" result="sho"/>
       <feComponentTransfer in="sho" result="shd"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
       <feMerge><feMergeNode in="shd"/><feMergeNode in="lit"/></feMerge>
     </filter>
   </defs>
-  <g filter="url(#msf)">
-    <!-- roof + chimney -->
-    <rect x="32" y="27" width="8.5" height="19" fill="url(#msg)"/>
-    <path d="M20 59 L60 24 L100 59" fill="none" stroke="url(#msg)" stroke-width="7.5" stroke-linejoin="miter"/>
-    <g fill="url(#msg)">
+  <g filter="url(#maf)">
+    <rect x="32" y="27" width="8.5" height="19" fill="url(#mag)"/>
+    <path d="M20 59 L60 24 L100 59" fill="none" stroke="url(#mag)" stroke-width="7.5" stroke-linejoin="miter"/>
+    <g fill="url(#mag)">
       <rect x="54.6" y="39" width="5" height="5"/><rect x="60.6" y="39" width="5" height="5"/>
       <rect x="54.6" y="45" width="5" height="5"/><rect x="60.6" y="45" width="5" height="5"/>
     </g>
-    <text x="60" y="103" text-anchor="middle" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-weight="700" font-size="56" letter-spacing="-3" fill="url(#msg)">MS</text>
+    <text x="60" y="103" text-anchor="middle" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-weight="700" font-size="56" letter-spacing="-3" fill="url(#mag)">MS</text>
   </g>
-  <g filter="url(#msf)">
-    <!-- drafting triangle crossing the compass -->
-    <g transform="translate(37 110) rotate(38)">
-      <path fill-rule="evenodd" fill="url(#msg)" d="M0 0 L54 0 L0 16 Z M4.5 3.2 L36 3.2 L4.5 12.2 Z"/>
-      <g stroke="#6E4A16" stroke-width=".9">
-        <path d="M10 0v2.2M16 0v1.4M22 0v2.2M28 0v1.4M34 0v2.2M40 0v1.4M46 0v2.2"/>
+  <g filter="url(#maf)">
+    <!-- triangle: long edge from (35,112) to (85,151) -->
+    <g transform="translate(37 114) rotate(45)">
+      <path fill-rule="evenodd" fill="url(#mag)" d="M0 0 L60 0 L0 18 Z M5 3.7 L41.5 3.7 L5 14.3 Z"/>
+      <g stroke="#5C3E12" stroke-width=".8" stroke-linecap="round">
+        <path d="M9 .6v2M14 .6v1.2M19 .6v2M24 .6v1.2M29 .6v2M34 .6v1.2M39 .6v2M44 .6v1.2M49 .6v2M54 .6v1.2"/>
+        <path d="M.6 6h1.6M.6 10h1.0M.6 14h1.6"/>
       </g>
     </g>
-    <!-- compass: hinge upper-right, legs to lower-left -->
-    <g transform="translate(83 112) rotate(142)">
-      <path d="M2 -2.4 L52 -5.6 L55.5 -4.8 L52.5 -3 L3 1.4 Z" fill="url(#mss)"/>
-      <path d="M2 2.4 L46 6.4 L46 2.4 L3 -1.4 Z" fill="url(#mss)"/>
-      <path d="M46 2.4 L46 6.4 L53.5 4.6 Z" fill="url(#msg)"/>
-      <rect x="-11" y="-2" width="7.5" height="4" rx="1.6" fill="url(#msg)"/>
-      <circle cx="0" cy="0" r="5.4" fill="url(#msg)"/>
-      <circle cx="0" cy="0" r="1.8" fill="#6E4A16"/>
+    <!-- compass: hinge at (85,112), legs toward (35,151) -->
+    <g transform="translate(83 114) rotate(135)">
+      <path d="M3 -2.6 L55 -5.2 L59 -4.4 L55.6 -2.9 L3.5 1.4 Z" fill="url(#mas)"/>
+      <path d="M3 2.6 L49 6.2 L49 2.6 L3.5 -1.4 Z" fill="url(#mas)"/>
+      <path d="M49 2.6 L49 6.2 L56.5 4.6 Z" fill="url(#mag)"/>
+      <path d="M47.5 2.2 L50 2.2 L50 6.7 L47.5 6.5 Z" fill="url(#mas)"/>
+      <rect x="-13" y="-2.4" width="9" height="4.8" rx="1.8" fill="url(#mag)"/>
+      <g stroke="#6E4A16" stroke-width=".7"><path d="M-11 -2.2v4.4M-9 -2.2v4.4M-7 -2.2v4.4"/></g>
+      <circle cx="0" cy="0" r="5.6" fill="url(#mag)"/>
+      <circle cx="0" cy="0" r="2.6" fill="none" stroke="#6E4A16" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1" fill="#6E4A16"/>
     </g>
   </g>
 </svg>
-
