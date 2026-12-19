@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 136" role="img" aria-label="Malick Sawadogo LLC">
+  <defs>
+    <linearGradient id="msg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8C068"/>
+      <stop offset=".55" stop-color="#C99A3E"/>
+      <stop offset="1" stop-color="#A57729"/>
+    </linearGradient>
+    <linearGradient id="mss" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DADDE2"/>
+      <stop offset="1" stop-color="#8C929B"/>
+    </linearGradient>
+    <mask id="msjaw"><rect width="120" height="136" fill="#fff"/><rect x="77" y="94" width="6" height="12" transform="rotate(-38 80 104)" fill="#000"/></mask>
+  </defs>
+  <!-- roof + chimney -->
+  <rect x="32" y="26" width="8.5" height="19" fill="url(#msg)"/>
+  <path d="M20 58 L60 23 L100 58" fill="none" stroke="url(#msg)" stroke-width="7.5" stroke-linejoin="miter"/>
+  <!-- window -->
+  <g fill="url(#msg)">
+    <rect x="54.6" y="38" width="5" height="5"/><rect x="60.6" y="38" width="5" height="5"/>
+    <rect x="54.6" y="44" width="5" height="5"/><rect x="60.6" y="44" width="5" height="5"/>
+  </g>
+  <!-- monogram -->
+  <text x="60" y="102" text-anchor="middle" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-weight="700" font-size="56" letter-spacing="-3" fill="url(#msg)">MS</text>
+  <!-- wrench -->
+  <path d="M77 109 L47 131" stroke="url(#mss)" stroke-width="4.4" stroke-linecap="round"/>
+  <circle cx="80" cy="106" r="7" fill="url(#mss)" mask="url(#msjaw)"/>
+  <!-- hammer -->
+  <path d="M47 108 L77 131" stroke="url(#msg)" stroke-width="5" stroke-linecap="round"/>
+  <rect x="38" y="103" width="17" height="6.5" rx="1.2" transform="rotate(-52 46.5 106.25)" fill="url(#mss)"/>
+</svg>
