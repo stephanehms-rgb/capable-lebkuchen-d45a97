@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Malick Sawadogo LLC | Capability Statement</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Marcellus&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  @page{size:Letter;margin:0}
+  *{box-sizing:border-box}
+  :root{--black:#0E0E0E;--ink:#151515;--body:#3E3B36;--muted:#77726A;--line:#E3DDD0;--gold:#C99A3E;--gold-d:#9C6E24;--cream:#F8F5EE}
+  html,body{margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;font-size:9pt;line-height:1.4;color:var(--body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden}
+  h2{font-family:"Source Serif 4",Georgia,serif;font-weight:700;color:var(--ink);font-size:11.5pt;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:16px;height:2px;background:var(--gold)}
+  p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+
+  /* Header */
+  .top{background:var(--black);color:#fff;padding:.26in .5in .24in;display:flex;align-items:center;gap:22px;position:relative}
+  .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#94671F,#E5C067 40%,#B7852F 70%,#E5C067)}
+  .top .mark{width:66px;flex:none}
+  .top .who{flex:1}
+  .gold{background:linear-gradient(180deg,#F7DE92 0%,#DDB257 35%,#B7852F 60%,#E5C067 80%,#94671F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .top .name{font-family:Marcellus,serif;font-size:23pt;letter-spacing:.03em;line-height:1}
+  .top .motto{font-family:Marcellus,serif;font-size:9pt;letter-spacing:.16em;margin-top:8px}
+  .top .doc{font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:#B9B4AA;margin-top:10px;font-weight:600}
+  .top .ids{text-align:right;font-size:8.6pt;line-height:1.75;color:#CAC5BB;flex:none}
+  .top .ids b{color:#fff;font-weight:600}
+  .top .ids .sam{display:inline-flex;align-items:center;gap:6px;color:#8FD9B6;font-weight:600}
+  .top .ids .sam i{width:7px;height:7px;border-radius:50%;background:#3FB27F;display:inline-block}
+
+  /* Contact strip */
+  .strip{background:var(--cream);border-bottom:1px solid var(--line);padding:8px .5in;display:flex;justify-content:space-between;font-size:8pt;white-space:nowrap;color:var(--ink);font-weight:500}
+  .strip span{display:flex;align-items:center;gap:6px}
+  .strip svg{width:12px;height:12px;color:var(--gold-d)}
+
+  main{flex:1;padding:.2in .5in 0;display:grid;grid-template-columns:1.3fr 1fr;gap:.28in}
+  section{margin-bottom:12px}
+  .overview p{font-size:9.2pt}
+  .overview strong{color:var(--ink)}
+
+  .comp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .comp .c{border:1px solid var(--line);border-radius:6px;padding:8px 11px}
+  .comp h3{font-family:"Source Serif 4",serif;font-size:9.8pt;color:var(--ink);margin:0 0 6px}
+  .comp li{position:relative;padding-left:13px;margin:1.5px 0;font-size:8.6pt}
+  .comp li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:1px;background:var(--gold);transform:rotate(45deg)}
+
+  .pp{border-left:3px solid var(--gold);background:var(--cream);padding:9px 13px;border-radius:0 6px 6px 0}
+  .pp .t{font-family:"Source Serif 4",serif;font-weight:700;color:var(--ink);font-size:10.5pt}
+  .pp .client{color:var(--muted);font-size:8.8pt;margin-top:1px}
+  .pp .facts{display:flex;gap:18px;margin:6px 0 5px}
+  .pp .facts div{font-size:7.6pt;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+  .pp .facts b{display:block;font-family:"Source Serif 4",serif;font-size:11.5pt;color:var(--ink);letter-spacing:0;text-transform:none;margin-top:1px}
+  .pp p{font-size:8.6pt}
+
+  .diff li{display:flex;gap:8px;margin:4px 0;font-size:8.6pt}
+  .diff li b{color:var(--ink)}
+  .diff svg{width:14px;height:14px;color:var(--gold-d);flex:none;margin-top:1px}
+
+  .data{background:var(--black);color:#CAC5BB;border-radius:8px;padding:14px 16px}
+  .data h2{color:#fff}
+  .data h4{font-size:7.4pt;letter-spacing:.16em;text-transform:uppercase;color:#E3B859;margin:10px 0 4px;font-weight:600}
+  .data h4:first-of-type{margin-top:0}
+  .kv div{display:flex;justify-content:space-between;gap:10px;padding:2.8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:8.4pt}
+  .kv div:last-child{border-bottom:0}
+  .kv dt{color:#9C968B}
+  .kv dd{margin:0;color:#fff;font-weight:600;text-align:right}
+  .codes div{display:flex;gap:9px;padding:1.8px 0;font-size:8.1pt;color:#fff}
+  .codes span{color:#E3B859;font-weight:600;width:46px;flex:none;font-variant-numeric:tabular-nums}
+  .codes em{font-style:normal;font-size:6.8pt;font-weight:700;letter-spacing:.06em;background:var(--gold);color:var(--black);padding:1px 5px;border-radius:2px;margin-left:5px;vertical-align:1px}
+
+  .area{margin-top:12px;font-size:9pt}
+  .area b{color:var(--ink)}
+
+  footer{background:var(--black);color:#B9B4AA;padding:11px .5in;display:flex;justify-content:space-between;align-items:center;font-size:8.4pt}
+  footer b{color:#fff;font-weight:600}
+  footer .m{font-family:Marcellus,serif;letter-spacing:.12em;font-size:8.6pt}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 005.1 5.1l1.4-2.3L19 14.5V18a2 2 0 01-2 2A14 14 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M3.5 6.5L12 13l8.5-6.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></symbol>
+</svg>
+
+<div class="page">
+  <header class="top">
+    <div class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 166" role="img" aria-label="Malick Sawadogo LLC">
+  <defs>
+    <linearGradient id="csg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F7DE92"/><stop offset=".28" stop-color="#DDB257"/>
+      <stop offset=".52" stop-color="#B7852F"/><stop offset=".72" stop-color="#E5C067"/>
+      <stop offset="1" stop-color="#94671F"/>
+    </linearGradient>
+    <linearGradient id="csg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBE7A6"/><stop offset=".45" stop-color="#D6A84E"/><stop offset="1" stop-color="#9C6E24"/>
+    </linearGradient>
+    <linearGradient id="css" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F5F7"/><stop offset=".5" stop-color="#B3B8BF"/><stop offset="1" stop-color="#70757D"/>
+    </linearGradient>
+    <filter id="csf" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="2.4" specularConstant="0.85" specularExponent="18" lighting-color="#FFF4D6" result="sp">
+        <feDistantLight azimuth="235" elevation="50"/>
+      </feSpecularLighting>
+      <feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
+      <feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3="0.5" k4="0" result="lit"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="sh"/>
+      <feOffset in="sh" dx="1.3" dy="2" result="sho"/>
+      <feComponentTransfer in="sho" result="shd"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
+      <feMerge><feMergeNode in="shd"/><feMergeNode in="lit"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#csf)">
+    <rect x="32" y="27" width="8.5" height="19" fill="url(#csg)"/>
+    <path d="M20 59 L60 24 L100 59" fill="none" stroke="url(#csg)" stroke-width="7.5" stroke-linejoin="miter"/>
+    <g fill="url(#csg)">
+      <rect x="54.6" y="39" width="5" height="5"/><rect x="60.6" y="39" width="5" height="5"/>
+      <rect x="54.6" y="45" width="5" height="5"/><rect x="60.6" y="45" width="5" height="5"/>
+    </g>
+    <text x="60" y="103" text-anchor="middle" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-weight="700" font-size="56" letter-spacing="-3" fill="url(#csg)">MS</text>
+  </g>
+  <g filter="url(#csf)">
+    <!-- triangle: long edge from (35,112) to (85,151) -->
+    <g transform="translate(37 114) rotate(45)">
+      <path fill-rule="evenodd" fill="url(#csg)" d="M0 0 L60 0 L0 18 Z M5 3.7 L41.5 3.7 L5 14.3 Z"/>
+      <g stroke="#5C3E12" stroke-width=".8" stroke-linecap="round">
+        <path d="M9 .6v2M14 .6v1.2M19 .6v2M24 .6v1.2M29 .6v2M34 .6v1.2M39 .6v2M44 .6v1.2M49 .6v2M54 .6v1.2"/>
+        <path d="M.6 6h1.6M.6 10h1.0M.6 14h1.6"/>
+      </g>
+    </g>
+    <!-- compass: hinge at (85,112), legs toward (35,151) -->
+    <g transform="translate(83 114) rotate(135)">
+      <path d="M3 -2.6 L55 -5.2 L59 -4.4 L55.6 -2.9 L3.5 1.4 Z" fill="url(#css)"/>
+      <path d="M3 2.6 L49 6.2 L49 2.6 L3.5 -1.4 Z" fill="url(#css)"/>
+      <path d="M49 2.6 L49 6.2 L56.5 4.6 Z" fill="url(#csg)"/>
+      <path d="M47.5 2.2 L50 2.2 L50 6.7 L47.5 6.5 Z" fill="url(#css)"/>
+      <rect x="-13" y="-2.4" width="9" height="4.8" rx="1.8" fill="url(#csg)"/>
+      <g stroke="#6E4A16" stroke-width=".7"><path d="M-11 -2.2v4.4M-9 -2.2v4.4M-7 -2.2v4.4"/></g>
+      <circle cx="0" cy="0" r="5.6" fill="url(#csg)"/>
+      <circle cx="0" cy="0" r="2.6" fill="none" stroke="#6E4A16" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1" fill="#6E4A16"/>
+    </g>
+  </g>
+</svg></div>
+    <div class="who">
+      <div class="name gold">MALICK SAWADOGO LLC</div>
+      <div class="motto gold">GOD IS THE ARCHITECT, WE ARE THE HANDS</div>
+      <div class="doc">Capability Statement</div>
+    </div>
+    <div class="ids">
+      <span class="sam"><i></i> SAM.gov Active</span><br>
+      UEI <b>KHELG7BK4LF3</b><br>
+      CAGE <b>25ZH9</b><br>
+      Small Business &middot; Est. 2019
+    </div>
+  </header>
+
+  <div class="strip">
+    <span><svg><use href="#i-user"/></svg> Stephane H. M. Sawadogo, Owner</span>
+    <span><svg><use href="#i-phone"/></svg> (216) 413-1713</span>
+    <span><svg><use href="#i-mail"/></svg> stephane.hms@gmail.com</span>
+    <span><svg><use href="#i-pin"/></svg> 7318 Clark Avenue, Cleveland, OH 44102</span>
+  </div>
+
+  <main>
+    <div>
+      <section class="overview">
+        <h2>Company Overview</h2>
+        <p><strong>Malick Sawadogo LLC</strong> is a Cleveland-based small business that renovates and maintains residential units for public housing authorities, government agencies and property owners. We take a unit from vacant to <strong>move-in ready</strong> under one contract: plumbing, electrical, flooring, tile, kitchen and bathroom remodeling, followed by a full post-renovation clean.</p>
+      </section>
+
+      <section>
+        <h2>Core Competencies</h2>
+        <div class="comp">
+          <div class="c">
+            <h3>Unit Renovation &amp; Remodeling</h3>
+            <ul>
+              <li>Kitchen remodeling</li>
+              <li>Bathroom remodeling</li>
+              <li>Plumbing</li>
+              <li>Electrical</li>
+              <li>Flooring installation</li>
+              <li>Tile work</li>
+              <li>Unit turnover repairs</li>
+            </ul>
+          </div>
+          <div class="c">
+            <h3>Janitorial Services</h3>
+            <ul>
+              <li>Routine janitorial</li>
+              <li>Unit turnover cleaning</li>
+              <li>Post-renovation cleaning</li>
+              <li>Common area cleaning</li>
+              <li>Floor care</li>
+              <li>Commercial facilities</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Past Performance</h2>
+        <div class="pp">
+          <div class="t">Unit Renovation Program</div>
+          <div class="client">Cuyahoga Metropolitan Housing Authority (CMHA), Cleveland, OH</div>
+          <div class="facts">
+            <div>Role<b>Prime Contractor</b></div>
+            <div>Units<b>20+</b></div>
+            <div>Period<b>2023&ndash;Present</b></div>
+          </div>
+          <p>Renovation of residential public housing units, including plumbing, electrical, flooring, tile, kitchen and bathroom remodeling, delivered ready for inspection and re-leasing.</p>
+        </div>
+      </section>
+
+      <section class="diff">
+        <h2>Differentiators</h2>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><span><b>One point of accountability.</b> Renovation and cleaning under one contract and one contact.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Faster unit turnover.</b> No gap between trades, so units are ready sooner and lose less rent.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Public housing experience.</b> Three years as a CMHA prime contractor, working to housing authority standards.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Local and responsive.</b> Based in Cleveland, close to client properties across Cuyahoga County.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div>
+      <div class="data">
+        <h2>Company Data</h2>
+        <h4>Registration</h4>
+        <dl class="kv">
+          <div><dt>Legal name</dt><dd>Malick Sawadogo LLC</dd></div>
+          <div><dt>UEI</dt><dd>KHELG7BK4LF3</dd></div>
+          <div><dt>CAGE code</dt><dd>25ZH9</dd></div>
+          <div><dt>SAM.gov status</dt><dd>Active</dd></div>
+          <div><dt>Business size</dt><dd>Small Business</dd></div>
+          <div><dt>Entity type</dt><dd>LLC</dd></div>
+          <div><dt>Ohio entity no.</dt><dd>4395822</dd></div>
+          <div><dt>Established</dt><dd>October 2019</dd></div>
+        </dl>
+        <h4>NAICS Codes</h4>
+        <div class="codes">
+          <div><span>236118</span>Residential Remodelers<em>PRIMARY</em></div>
+          <div><span>236220</span>Commercial &amp; Institutional Building Constr.</div>
+          <div><span>238320</span>Painting &amp; Wall Covering Contractors</div>
+          <div><span>238390</span>Other Building Finishing Contractors</div>
+          <div><span>238990</span>All Other Specialty Trade Contractors</div>
+          <div><span>561720</span>Janitorial Services</div>
+          <div><span>561210</span>Facilities Support Services</div>
+          <div><span>561790</span>Other Services to Buildings &amp; Dwellings</div>
+        </div>
+        <h4>PSC Codes</h4>
+        <div class="codes">
+          <div><span>Z2FA</span>Repair/Alteration of Family Housing</div>
+          <div><span>S201</span>Custodial / Janitorial</div>
+          <div><span>S216</span>Facilities Operations Support</div>
+          <div><span>S205</span>Trash / Garbage Collection</div>
+        </div>
+      </div>
+      <p class="area"><b>Service area:</b> Cleveland, Cuyahoga County and Northeast Ohio (Lake, Lorain and Summit counties).</p>
+    </div>
+  </main>
+
+  <footer>
+    <span><b>Malick Sawadogo LLC</b> &middot; (216) 413-1713 &middot; stephane.hms@gmail.com</span>
+    <span class="m gold">FROM RENOVATION TO MOVE-IN READY</span>
+  </footer>
+</div>
+</body>
+</html>
