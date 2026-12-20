@@ -285,7 +285,9 @@
     .contact{background:var(--mist)}
     .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
     .contact .lines{margin-top:36px;display:grid;gap:22px}
-    .contact .line{display:flex;gap:16px;align-items:flex-start}
+    .contact .line{display:flex;gap:16px;align-items:flex-start;min-width:0}
+    .contact .line > div,.contact-grid > *{min-width:0}
+    .contact .line a{overflow-wrap:anywhere}
     .contact .line .icon{width:46px;height:46px;border-radius:8px;background:var(--navy-800);color:var(--gold-500);display:grid;place-items:center;flex:none}
     .contact .line .icon svg{width:20px;height:20px}
     .contact .line small{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -304,7 +306,7 @@
 
     /* Footer */
     footer{background:var(--navy-900);color:#8F897F;font-size:14.5px}
-    footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;padding:72px 0 56px}
+    footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;padding-top:72px;padding-bottom:56px}
     footer h4{font-family:var(--sans);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin:0 0 18px;font-weight:600}
     footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
     footer a{text-decoration:none;color:#B9B4AA}
@@ -315,7 +317,7 @@
     .motto-band img{width:70px;height:97px;margin:0 auto 22px}
     .motto-band p{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.4vw,40px);color:#fff;line-height:1.3}
     .motto-band span{display:block;margin-top:16px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-400);font-weight:600}
-    footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:24px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px}
+    footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;padding-bottom:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px}
 
     /* Reveal */
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
@@ -614,7 +616,7 @@
             <figcaption><span class="tag">Flooring &amp; Painting</span><b>Bedroom turnover</b><span>Floors and walls finished for the next tenant.</span></figcaption>
           </figure>
           <figure class="shot reveal">
-            <button type="button" data-full="assets/work/waxed-floor.jpg" data-cap="Floor stripping &amp; waxing" aria-label="Enlarge photo: Floor stripping &amp; waxing"><img src="assets/work/waxed-floor.jpg" alt="Vacant unit with a freshly stripped and waxed tile floor, glossy finish reflecting the window light" loading="lazy" width="1400" height="1400"></button>
+            <button type="button" data-full="assets/work/waxed-floor.jpg" data-cap="Floor stripping &amp; waxing" aria-label="Enlarge photo: Floor stripping &amp; waxing"><img src="assets/work/waxed-floor.jpg" alt="Vacant unit with a freshly stripped and waxed tile floor, glossy finish reflecting the window light" loading="lazy" width="1200" height="1200"></button>
             <figcaption><span class="tag">Floor Care</span><b>Floor stripping &amp; waxing</b><span>Old finish removed, new coats applied for a high-gloss floor.</span></figcaption>
           </figure>
         </div>
@@ -638,7 +640,7 @@
         </div>
       </div>
       <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
-        <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
+        <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
         <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">&#8249;</button>
         <button type="button" class="lb-btn lb-next" aria-label="Next photo">&#8250;</button>
         <button type="button" class="lb-btn lb-close" aria-label="Close">&#10005;</button>
