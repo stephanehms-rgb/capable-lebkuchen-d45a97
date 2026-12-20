@@ -113,48 +113,58 @@
     /* Hero */
     .hero{position:relative;background:var(--navy-800);color:#fff;overflow:hidden}
     .hero::before{content:"";position:absolute;inset:0;
-      background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-      background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 90% at 70% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 90% at 70% 40%,#000 30%,transparent 80%)}
-    .hero::after{content:"";position:absolute;right:-200px;top:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(201,154,62,.16),transparent 65%)}
-    .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:center;padding-top:104px;padding-bottom:120px}
-    .hero h1{color:#fff;font-size:clamp(40px,5.4vw,66px);font-weight:600;margin-top:24px}
-    .hero h1 em{font-style:italic;color:var(--gold-400);font-weight:500}
-    .hero .lede{margin-top:26px;font-size:19.5px;line-height:1.6;color:#CAC5BB;max-width:580px}
+      background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+      background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 90% at 25% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 90% at 25% 40%,#000 20%,transparent 75%)}
+    .hero::after{content:"";position:absolute;right:-240px;top:-240px;width:820px;height:820px;background:radial-gradient(circle,rgba(201,154,62,.2),transparent 62%)}
+    .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:80px;align-items:center;padding-top:96px;padding-bottom:112px}
+    .hero h1{color:#fff;font-size:clamp(42px,5.6vw,72px);font-weight:600;margin-top:24px;letter-spacing:-.02em;line-height:1.06}
+    .hero h1 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,#F3D58A,#C99A3E 55%,#E3B859);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero .lede{margin-top:28px;font-size:19.5px;line-height:1.6;color:#CAC5BB;max-width:580px}
     .hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
-    .hero .proof{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:52px;padding-top:30px;border-top:1px solid rgba(255,255,255,.12);font-size:14.5px;color:#CAC5BB}
+    .hero .proof{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:52px;padding-top:30px;border-top:1px solid rgba(255,255,255,.12);font-size:14.5px;color:#CAC5BB}
     .hero .proof span{display:flex;align-items:center;gap:9px}
     .hero .proof svg{width:18px;height:18px;color:var(--gold-500);flex:none}
+    .hero-visual{position:relative;justify-self:end;width:100%;max-width:500px}
+    .hero-photo{margin:0;position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;animation:slowzoom 18s ease-out both}
+    .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.55),transparent 45%)}
+    .hero-visual::before{content:"";position:absolute;inset:-18px -18px 18px 18px;border:1.5px solid rgba(201,154,62,.55);border-radius:18px}
+    @keyframes slowzoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+    .float{position:absolute;z-index:2;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.97);color:var(--ink);border-radius:12px;padding:14px 18px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);animation:floaty 6s ease-in-out infinite}
+    .float b{display:block;font-size:14.5px;font-weight:700}
+    .float small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+    .float .dot{flex:none}
+    .f-top{left:-48px;top:36px}
+    .f-bot{right:-28px;bottom:44px;animation-delay:-3s}
+    .f-bot strong{font-family:var(--serif);font-size:40px;line-height:1;color:var(--gold-500);font-weight:600}
+    .hero-cap{position:absolute;left:22px;bottom:18px;z-index:2;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:600;opacity:.9}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
-    /* Data card */
-    .datacard{background:#fff;color:var(--body);border-radius:10px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);overflow:hidden;position:relative}
-    .datacard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold-500)}
-    .datacard .dc-head{padding:22px 28px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-    .datacard .dc-head h2{font-family:var(--sans);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
-    .badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#1E7A52;background:#E8F6EF;padding:5px 11px;border-radius:999px}
-    .badge .dot{width:7px;height:7px;box-shadow:none}
-    .datacard dl{margin:0;padding:8px 28px 10px}
-    .datacard .row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
-    .datacard .row:last-child{border-bottom:0}
-    .datacard dt{color:var(--muted)}
-    .datacard dd{margin:0;color:var(--ink);font-weight:600;text-align:right}
-    .datacard .naics{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-    .datacard .naics span{font-size:13px;font-weight:600;background:var(--mist);border:1px solid var(--line);padding:3px 8px;border-radius:4px;font-variant-numeric:tabular-nums}
-    .datacard .dc-foot{background:var(--mist);padding:16px 28px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
-    .datacard .dc-foot a{color:var(--navy-700);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-    .datacard .dc-foot a:hover{color:var(--gold-500)}
+    /* Stats band */
+    .stats{background:var(--navy-900);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+    .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+    .stat{padding:44px 28px;border-left:1px solid rgba(255,255,255,.08)}
+    .stat:first-child{border-left:0;padding-left:0}
+    .stat strong{display:block;font-family:var(--serif);font-size:clamp(40px,4.4vw,56px);line-height:1;font-weight:600;background:linear-gradient(180deg,#F3D58A,#C99A3E);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+    .stat span{display:block;margin-top:12px;font-size:14.5px;color:#B9B4AA;line-height:1.45}
 
-    /* Client strip */
-    .strip{background:var(--navy-900);color:#B9B4AA;padding:30px 0}
-    .strip .wrap{display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:space-between}
-    .strip .label{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
-    .strip ul{display:flex;gap:44px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-    .strip li{font-family:var(--serif);font-size:19px;color:#fff;display:flex;align-items:center;gap:10px}
-    .strip li small{font-family:var(--sans);font-size:12.5px;color:#8F897F;letter-spacing:.02em}
+    /* Services marquee */
+    .marquee{background:var(--gold-500);color:var(--navy-900);overflow:hidden;white-space:nowrap;padding:16px 0}
+    .marquee .track{display:inline-flex;gap:0;animation:scroll 40s linear infinite}
+    .marquee span{font-family:var(--serif);font-size:20px;font-weight:600;padding:0 26px;display:inline-flex;align-items:center;gap:52px}
+    .marquee span::after{content:"\25C6";font-size:11px;opacity:.6}
+    @keyframes scroll{to{transform:translateX(-50%)}}
 
     /* Capabilities */
     .caps{display:grid;grid-template-columns:1fr 1fr;gap:28px}
     .cap{border:1px solid var(--line);border-radius:10px;padding:44px;background:#fff;position:relative;transition:box-shadow .25s,border-color .25s}
     .cap:hover{box-shadow:0 24px 60px -30px rgba(20,16,8,.35);border-color:#D8D1C3}
+    .cap{overflow:hidden}
+    .cap-photo{margin:-44px -44px 0;aspect-ratio:16/9;overflow:hidden;position:relative}
+    .cap-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+    .cap:hover .cap-photo img{transform:scale(1.05)}
+    .cap .cap-photo + .num{color:#fff;z-index:1;top:22px;right:24px;background:rgba(8,8,8,.6);padding:4px 10px;border-radius:4px}
+    .cap-photo ~ .icon{position:relative;margin-top:-28px;border:4px solid #fff;box-sizing:content-box}
     .cap .icon{width:56px;height:56px;border-radius:8px;background:var(--navy-800);color:var(--gold-500);display:grid;place-items:center}
     .cap .icon svg{width:28px;height:28px}
     .cap .num{position:absolute;top:40px;right:44px;font-family:var(--serif);font-size:15px;color:var(--muted)}
@@ -206,7 +216,7 @@
     .shot figcaption b{display:block;font-family:var(--serif);font-size:16.5px;color:#fff;font-weight:600;line-height:1.25}
     .shot.feature figcaption b{font-size:22px}
     .shot figcaption span{display:block;margin-top:3px;font-size:13px;color:#B9B4AA}
-    .tag{display:inline-block;margin-bottom:8px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(14,14,14,.82);color:var(--gold-400);padding:5px 9px;border-radius:4px;border:1px solid rgba(201,154,62,.35)}
+    .shot .tag{display:inline-block;margin-bottom:8px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(14,14,14,.82);color:var(--gold-400);padding:5px 9px;border-radius:4px;border:1px solid rgba(201,154,62,.35)}
     .shot figcaption .tag{display:inline-block;margin-top:0;font-size:10.5px;color:var(--gold-400)}
     .pp-ref{position:relative;margin:22px 0 0;font-size:14.5px;line-height:1.55;color:#B9B4AA}
     .pp-ref span{display:block;margin-bottom:4px;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-400)}
@@ -301,7 +311,7 @@
     footer a:hover{color:var(--gold-400)}
     footer .about p{margin-top:18px;max-width:340px}
     footer .motto{font-family:var(--serif);font-style:italic;color:var(--gold-400);font-size:16px}
-    .motto-band{background:var(--navy-900);padding:72px 0;text-align:center;position:relative;overflow:hidden}
+    .motto-band{background:linear-gradient(rgba(8,8,8,.84),rgba(8,8,8,.84)),url(assets/work/band-room.jpg) center/cover;padding:120px 0;text-align:center;position:relative;overflow:hidden}
     .motto-band img{width:70px;height:97px;margin:0 auto 22px}
     .motto-band p{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.4vw,40px);color:#fff;line-height:1.3}
     .motto-band span{display:block;margin-top:16px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-400);font-weight:600}
@@ -310,12 +320,16 @@
     /* Reveal */
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
     .reveal.in{opacity:1;transform:none}
-    @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+    @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.marquee .track,.float,.hero-photo img{animation:none}}
 
     /* Responsive */
     @media (max-width:1024px){
-      .hero .wrap{grid-template-columns:1fr;gap:56px;padding-top:72px;padding-bottom:88px}
-      .datacard{max-width:560px}
+      .hero .wrap{grid-template-columns:1fr;gap:72px;padding-top:72px;padding-bottom:96px}
+      .hero-visual{justify-self:center;max-width:460px}
+      .stats .wrap{grid-template-columns:1fr 1fr}
+      .stat:nth-child(3){border-left:0;padding-left:0}
+      .stat{border-top:1px solid rgba(255,255,255,.08)}
+      .stat:nth-child(-n+2){border-top:0}
       .caps,.pp,.gov-grid,.area,.contact-grid{grid-template-columns:1fr}
       .why{grid-template-columns:1fr 1fr}
       .steps{grid-template-columns:1fr 1fr;gap:44px 0}
@@ -341,6 +355,15 @@
       footer .top{grid-template-columns:1fr}
       .brand .tag{display:none}
       .hero .btn{width:100%;justify-content:center}
+      .hero-visual{max-width:none;padding:0 6px}
+      .hero-visual::before{inset:-10px -2px 10px 10px}
+      .hero-cap{display:none}
+      .f-top{left:-4px;top:-22px}
+      .f-bot{right:-4px;bottom:-26px}
+      .stat{padding:30px 16px}
+      .stat span{font-size:13.5px}
+      .marquee span{font-size:17px}
+      .cap-photo{margin:-30px -24px 0}
     }
   </style>
 </head>
@@ -423,36 +446,29 @@
           </div>
         </div>
 
-        <aside class="datacard reveal" aria-labelledby="dc-title">
-          <div class="dc-head">
-            <h2 id="dc-title">Company Snapshot</h2>
-            <span class="badge"><span class="dot" aria-hidden="true"></span> SAM Active</span>
-          </div>
-          <dl>
-            <div class="row"><dt>Legal name</dt><dd>Malick Sawadogo LLC</dd></div>
-            <div class="row"><dt>UEI</dt><dd>KHELG7BK4LF3</dd></div>
-            <div class="row"><dt>CAGE code</dt><dd>25ZH9</dd></div>
-            <div class="row"><dt>Business type</dt><dd>Small Business, LLC</dd></div>
-            <div class="row"><dt>Primary NAICS</dt><dd class="naics"><span>236118</span><span>561720</span><span>+8 more</span></dd></div>
-            <div class="row"><dt>Established</dt><dd>2019 &middot; Cleveland, OH</dd></div>
-          </dl>
-          <div class="dc-foot">
-            <span>Full company data below</span>
-            <a href="#company">View details <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </aside>
+        <div class="hero-visual reveal">
+          <figure class="hero-photo">
+            <img src="assets/work/kitchen-remodel.jpg" alt="CMHA unit kitchen remodeled by Malick Sawadogo LLC: white cabinets, new appliances and wood-look vinyl plank floor" width="1050" height="1400" fetchpriority="high">
+          </figure>
+          <span class="hero-cap">CMHA unit &middot; Kitchen remodel</span>
+          <div class="float f-top"><span class="dot" aria-hidden="true"></span><div><b>SAM.gov Active</b><small>UEI KHELG7BK4LF3 &middot; CAGE 25ZH9</small></div></div>
+          <div class="float f-bot"><strong>20+</strong><div><b>CMHA units renovated</b><small>Prime contractor &middot; 2023&ndash;Present</small></div></div>
+        </div>
       </div>
     </section>
 
-    <!-- Client strip -->
-    <div class="strip">
+    <!-- Key facts -->
+    <section class="stats" aria-label="Key facts">
       <div class="wrap">
-        <span class="label">Trusted on public housing work</span>
-        <ul>
-          <li>CMHA <small>Cuyahoga Metropolitan Housing Authority</small></li>
-        </ul>
+        <div class="stat reveal"><strong data-count="20" data-suffix="+">20+</strong><span>Units renovated for CMHA</span></div>
+        <div class="stat reveal"><strong data-count="3">3</strong><span>Years as a CMHA prime contractor</span></div>
+        <div class="stat reveal"><strong>2019</strong><span>Established in Cleveland, Ohio</span></div>
+        <div class="stat reveal"><strong>1</strong><span>Contract, from renovation to final clean</span></div>
       </div>
-    </div>
+    </section>
+
+    <!-- Services marquee -->
+    <div class="marquee" aria-hidden="true"><div class="track"><span>Kitchen Remodeling</span><span>Bathroom Remodeling</span><span>Plumbing</span><span>Electrical</span><span>Flooring</span><span>Tile</span><span>Drywall</span><span>Painting</span><span>Floor Stripping &amp; Waxing</span><span>Janitorial</span><span>Unit Turnover</span><span>Landscaping</span><span>Trash Removal</span><span>Kitchen Remodeling</span><span>Bathroom Remodeling</span><span>Plumbing</span><span>Electrical</span><span>Flooring</span><span>Tile</span><span>Drywall</span><span>Painting</span><span>Floor Stripping &amp; Waxing</span><span>Janitorial</span><span>Unit Turnover</span><span>Landscaping</span><span>Trash Removal</span></div></div>
 
     <!-- Capabilities -->
     <section class="section" id="capabilities">
@@ -465,6 +481,7 @@
 
         <div class="caps">
           <article class="cap reveal">
+            <div class="cap-photo"><img src="assets/work/cap-renovation.jpg" alt="Remodeled CMHA unit kitchen with new cabinets, countertop and mosaic backsplash" loading="lazy" width="1200" height="750"></div>
             <span class="num">01</span>
             <div class="icon"><svg aria-hidden="true"><use href="#i-hammer"/></svg></div>
             <h3>Unit Renovation &amp; Remodeling</h3>
@@ -484,6 +501,7 @@
           </article>
 
           <article class="cap reveal">
+            <div class="cap-photo"><img src="assets/work/cap-janitorial.jpg" alt="Freshly stripped and waxed tile floor in a CMHA unit" loading="lazy" width="1200" height="750"></div>
             <span class="num">02</span>
             <div class="icon"><svg aria-hidden="true"><use href="#i-sparkle"/></svg></div>
             <h3>Janitorial &amp; Property Services</h3>
@@ -834,6 +852,15 @@
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const co = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return; co.unobserve(e.target);
+        const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+        const tick = t => { const p = Math.min(1, (t - t0) / 1400), v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = v + suf; if (p < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      }), { threshold: .6 });
+      document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+    }
   </script>
   <script>
     (function(){
