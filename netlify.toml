@@ -1,0 +1,3 @@
+# Publish the Malick Sawadogo LLC website folder.
+[build]
+  publish = "malick-sawadogo-llc"
