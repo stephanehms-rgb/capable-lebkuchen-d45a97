@@ -1,3 +1,10 @@
 # Publish the Malick Sawadogo LLC website folder.
 [build]
   publish = "malick-sawadogo-llc"
+  functions = "netlify/functions"
+
+# The hidden form page only exists so Netlify registers the call-summary form.
+[[headers]]
+  for = "/forms/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

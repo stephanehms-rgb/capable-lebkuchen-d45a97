@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Call summary form</title>
+</head>
+<body>
+<!-- Not linked anywhere. Netlify reads this form at deploy time so the
+     call-summary function can file each voice-agent call as a form
+     submission, which Netlify then emails to the owner. -->
+<form name="call-summary" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="subject">
+  <input name="bot-field">
+  <input name="urgent">
+  <input name="caller_name">
+  <input name="organization">
+  <input name="phone">
+  <input name="email">
+  <input name="call_reason">
+  <textarea name="work_needed"></textarea>
+  <input name="solicitation_number">
+  <input name="due_date">
+  <input name="meeting_request">
+  <input name="language">
+  <textarea name="summary"></textarea>
+  <input name="call_time">
+  <input name="call_length">
+  <input name="conversation_link">
+</form>
+</body>
+</html>
