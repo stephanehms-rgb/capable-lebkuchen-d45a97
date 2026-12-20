@@ -204,6 +204,8 @@
     .shot figcaption span{display:block;margin-top:3px;font-size:13px;color:#B9B4AA}
     .tag{display:inline-block;margin-bottom:8px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(14,14,14,.82);color:var(--gold-400);padding:5px 9px;border-radius:4px;border:1px solid rgba(201,154,62,.35)}
     .shot figcaption .tag{display:inline-block;margin-top:0;font-size:10.5px;color:var(--gold-400)}
+    .pp-link{position:relative;align-self:flex-start;display:inline-flex;gap:8px;margin-top:18px;font-weight:600;font-size:15px;color:var(--gold-500);text-decoration:none;border-bottom:1px solid rgba(201,154,62,.4);padding-bottom:2px}
+    .pp-link:hover{color:var(--gold-400);border-color:var(--gold-400)}
     .videos-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:64px 0 22px;border-top:1px solid rgba(255,255,255,.1);padding-top:28px}
     .videos-head h3{margin:0;font-family:var(--serif);font-size:24px;color:#fff;font-weight:600}
     .videos-head p{margin:0;font-size:14.5px;color:#9C968B}
@@ -526,10 +528,10 @@
             <h3>Unit Renovation Program</h3>
             <p class="client">Cuyahoga Metropolitan Housing Authority (CMHA) &middot; Cleveland, OH</p>
             <div class="scope">
-              <p>Renovation of residential units for CMHA, including plumbing, electrical, flooring, tile, kitchen and bathroom remodeling, so units pass inspection and are ready to re-lease.</p>
+              <p>Renovation of residential units for CMHA, including plumbing, electrical, flooring, tile, drywall, painting, kitchen and bathroom remodeling, and floor stripping and waxing, so units pass inspection and are ready to re-lease.</p>
             </div>
             <div class="chips">
-              <span>Plumbing</span><span>Electrical</span><span>Flooring</span><span>Tile</span><span>Kitchens</span><span>Bathrooms</span>
+              <span>Plumbing</span><span>Electrical</span><span>Flooring</span><span>Tile</span><span>Drywall</span><span>Painting</span><span>Kitchens</span><span>Bathrooms</span><span>Floor care</span>
             </div>
           </div>
           <aside>
@@ -539,6 +541,7 @@
               <div class="fact"><dt>Role</dt><dd>Prime Contractor</dd></div>
             </dl>
             <blockquote>Three years of continuous unit renovation for CMHA as the prime contractor.</blockquote>
+            <a class="pp-link" href="#work">See photos &amp; video from CMHA units <span aria-hidden="true">&rarr;</span></a>
           </aside>
         </div>
       </div>
@@ -548,9 +551,9 @@
     <section class="section work" id="work">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="eyebrow">Our Work</span>
+          <span class="eyebrow">Our Work &middot; CMHA Units</span>
           <h2>Real units. Real results.</h2>
-          <p>Kitchens, bathrooms, flooring, paint and floor care from recent jobs, photographed on site by our crew after the work was done. Select a photo to enlarge it.</p>
+          <p>Kitchens, bathrooms, tile, flooring, paint and floor care from Cuyahoga Metropolitan Housing Authority units we renovated as the prime contractor. Photographed on site by our crew after the work was done. Select a photo to enlarge it.</p>
         </div>
         <div class="photos">
           <figure class="shot feature reveal">
@@ -592,7 +595,7 @@
         </div>
         <div class="videos-head reveal">
           <h3>Walk-through videos</h3>
-          <p>Finished units, filmed on site.</p>
+          <p>Finished CMHA units, filmed on site.</p>
         </div>
         <div class="videos">
           <figure class="reveal">
@@ -829,7 +832,7 @@
     (function(){
       var lb=document.getElementById('lightbox');if(!lb||!lb.showModal)return;
       var btns=[].slice.call(document.querySelectorAll('.shot button')),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),i=0;
-      function show(n){i=(n+btns.length)%btns.length;var b=btns[i];img.src=b.dataset.full;img.alt=b.querySelector('img').alt;cap.innerHTML='<b>'+(i+1)+' / '+btns.length+'</b>'+b.dataset.cap;}
+      function show(n){i=(n+btns.length)%btns.length;var b=btns[i];img.src=b.dataset.full;img.alt=b.querySelector('img').alt;cap.innerHTML='<b>'+(i+1)+' / '+btns.length+'</b>'+b.dataset.cap+' &middot; CMHA unit';}
       btns.forEach(function(b,n){b.addEventListener('click',function(){show(n);lb.showModal();});});
       lb.querySelector('.lb-prev').onclick=function(){show(i-1)};
       lb.querySelector('.lb-next').onclick=function(){show(i+1)};
