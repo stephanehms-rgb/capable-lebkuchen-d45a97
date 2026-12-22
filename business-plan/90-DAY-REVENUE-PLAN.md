@@ -12,6 +12,45 @@
 
 ---
 
+## ⭐ Main focus: janitorial & trash removal at CMHA
+
+This is steady monthly money, and CMHA already knows your work.
+
+### Step 1: Find out how CMHA buys it (this week)
+Ask your CMHA contacts (Maintenance Supervisor, Lead Asset Site Manager) and CMHA Procurement:
+- Who handles **janitorial / common-area cleaning** and **trash / bulk-trash / debris removal** at CMHA sites?
+- Are those **site-by-site contracts** or **one big contract**? When do the current ones **expire**?
+- Can small jobs be done by **quote** (call-in work) instead of a full bid?
+- How do I get on the **bidder list** for those categories?
+
+**Tip:** CMHA's Board of Commissioners approves contracts in public meetings. Board agendas and minutes usually show **who holds each contract, its amount, and its term**, which tells you when the next bid is coming.
+
+### Step 2: Start with what CMHA needs most often
+1. **Move-out trash-outs.** Clearing furniture and debris from vacated units before turnover. You're already in those units, so offer it as part of your turnovers or as a separate per-unit price.
+2. **Turnover and post-renovation cleaning.** Already in your services, so price it separately so CMHA can order it alone.
+3. **Common-area cleaning** at one or two buildings: hallways, lobbies, laundry rooms, stairwells.
+4. **Floor strip & wax** on a schedule (quarterly or twice a year) for common areas.
+5. **Bulk trash pickup / illegal dumping cleanup** around properties.
+
+Winning one small recurring site, then a second, is how you get to the big contract.
+
+### Step 3: Get bid-ready for janitorial & trash
+- [ ] **Pricing:** janitorial per building per month (or per sq ft); trash-out per unit or per cubic yard / truckload; strip & wax per sq ft.
+- [ ] **Equipment list:** floor machines, burnisher, vacuums, truck/dump trailer, PPE.
+- [ ] **Staffing plan:** how many workers, a named supervisor, schedules, backup staff.
+- [ ] **Quality-control checklist:** a simple inspection sheet per building/unit, with before/after photos.
+- [ ] **Hauling & disposal:** check what permits or licenses are needed to haul waste in Cleveland/Cuyahoga County, pick a landfill or transfer station, and include dump fees in your prices.
+- [ ] **Insurance:** general liability, **commercial auto** (for the truck), and workers' comp if you have employees.
+- [ ] **CMHA reference letter** + your capability statement.
+
+### Step 4: Expand the same services
+Once you have a CMHA janitorial/trash contract, use it to bid the same work at:
+- Other housing authorities (Lorain, Akron, Lake)
+- Federal: **trash removal, DOJ, Columbiana, OH** (~$550K–$600K forecast, FY2027 Q2) and **subcontracting on NASA Glenn janitorial** (Cleveland, $10M–$20M forecast)
+- City of Cleveland, Cuyahoga County and school district facilities
+
+---
+
 ## 1. Grow CMHA (start this week)
 
 CMHA is your best customer: you already have the proof, the contacts and the reputation.
