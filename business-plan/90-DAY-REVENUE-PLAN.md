@@ -43,6 +43,17 @@ Winning one small recurring site, then a second, is how you get to the big contr
 - [ ] **Insurance:** general liability, **commercial auto** (for the truck), and workers' comp if you have employees.
 - [ ] **CMHA reference letter** + your capability statement.
 
+### Federal janitorial & trash targets near Cleveland (found Dec 22, 2026)
+| Opportunity | Agency | Where | Current holder | Size | Current contract ends | Last set-aside |
+|---|---|---|---|---|---|---|
+| **Janitorial services** (very likely NASA Glenn) | NASA | Cleveland, OH | Creative Management Technology, Inc. | ~$16.4M | **Apr 30, 2027** | **Small business** |
+| **Janitorial, Youngstown airport control tower** | FAA | Youngstown, OH (~75 mi) | Youngstown Window Cleaning Co. | ~$129K | **Apr 30, 2027** | **Small business** |
+| **Trash removal** | DOJ (Bureau of Prisons) | Columbiana, OH (~80 mi) | n/a (forecast) | $550K–$600K | Forecast FY2027 Q2 | "Other" |
+
+- **NASA janitorial:** ask the current holder about subcontracting now, and team with a small business to bid when the new solicitation posts.
+- **FAA Youngstown:** small enough to bid as prime. Watch SAM.gov for the new solicitation from early 2027.
+- CMHA and other local housing-authority bids are **not** in federal databases. Ask CMHA Procurement directly and check their bids page.
+
 ### Step 4: Expand the same services
 Once you have a CMHA janitorial/trash contract, use it to bid the same work at:
 - Other housing authorities (Lorain, Akron, Lake)
