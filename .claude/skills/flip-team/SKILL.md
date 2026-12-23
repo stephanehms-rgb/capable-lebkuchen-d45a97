@@ -80,3 +80,15 @@ Good: brand-name power tools, commercial kitchen small wares, calculators and
 test equipment, printer parts, camera lenses, discontinued parts.
 Avoid at first: vehicles, large furniture, phones, designer goods, untested
 large electronics, anything recalled or needing a licence to sell.
+
+## Source notes (checked Dec 23, 2026)
+- Works: publicsurplus.com. Ohio category pages are
+  `/sms/all,oh/browse/cataucs?catid=N` (1 computers, 2 electronics,
+  6 industrial, 8 food equipment). Times are Mountain; add 2 hours for Ohio.
+  Read each listing for its premium, pickup rules and the full description.
+- Works: cpsc.gov for recalls. getpcparts.com/market-prices gives weekly
+  averages of eBay sold prices for PC parts.
+- Blocked: ebay.com and govdeals.com refuse automated visits. Do not work
+  around it. Ask the user to open them and send a screenshot.
+- Weekly sold averages may be used in `check`, but call the result
+  PROVISIONAL until the user confirms 3 individual sold prices on eBay.
